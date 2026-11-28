@@ -50,6 +50,7 @@
     "newTab": "{label} (opens in a new tab)",
     "thumbnail": "{title} thumbnail",
     "screenshot": "{title} screenshot",
+    "techStack": "Tech stack",
     "readMore": "Read more about {title}"
   },
   "blog": {

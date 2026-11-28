@@ -50,6 +50,7 @@
     "newTab": "{label}（新しいタブで開く）",
     "thumbnail": "{title} のサムネイル",
     "screenshot": "{title} のスクリーンショット",
+    "techStack": "技術スタック",
     "readMore": "{title} の詳細を見る"
   },
   "blog": {
