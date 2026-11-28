@@ -10,6 +10,7 @@ import { format } from "@/lib/i18n";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { JsonLd } from "@/components/atoms/json-ld";
+import { CtaSection } from "@/components/organisms/cta-section";
 import {
   pageUrl,
   breadcrumbLd,
@@ -48,7 +49,6 @@ export default async function AboutPage({ params }: Props) {
   const dict = getDictionary(lang);
   const {
     longBio,
-    experience,
     education,
     awards,
     techItems,
@@ -106,25 +106,6 @@ export default async function AboutPage({ params }: Props) {
                 <TechIcon id={item.id} />
                 {item.name}
               </span>
-            ))}
-          </div>
-        </div>
-
-        <div className="w-full space-y-4">
-          <div className="flex h-8 w-full items-center">
-            <h2 className="text-foreground text-sm font-bold uppercase leading-none">
-              {dict.about.experience}
-            </h2>
-          </div>
-          <div className="flex w-full flex-col">
-            {experience.map((item, i) => (
-              <WorkCard
-                key={i}
-                role={item.role}
-                company={item.company}
-                period={item.period}
-                country={item.country}
-              />
             ))}
           </div>
         </div>
@@ -242,6 +223,8 @@ export default async function AboutPage({ params }: Props) {
             <BookmarkList items={bookmarkItems} labels={dict.bookmarks} />
           </div>
         )}
+
+        <CtaSection lang={lang} />
       </SectionWrapper>
     </PageLayout>
   );
