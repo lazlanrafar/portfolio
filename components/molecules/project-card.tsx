@@ -45,7 +45,12 @@ export function ProjectCard({
             className="anim aspect-video w-full object-cover grayscale group-hover/card:scale-105 group-hover/card:grayscale-0"
           />
         ) : (
-          <div className="aspect-video w-full" />
+          <div
+            aria-hidden
+            className="text-muted-foreground flex aspect-video w-full items-center justify-center p-4 text-center text-sm font-semibold"
+          >
+            {title}
+          </div>
         )}
       </div>
       <div className="space-y-0.5 px-0.5">
