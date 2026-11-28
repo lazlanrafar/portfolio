@@ -30,6 +30,10 @@ export async function generateStaticParams() {
   return projects.map((p) => ({ id: p.id }));
 }
 
+// The [lang] layout turns dynamicParams off; projects added in KadoCMS after the last build must
+// still render on first visit instead of 404 (unknown slugs hit notFound() below).
+export const dynamicParams = true;
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const lang = await langFrom(params);

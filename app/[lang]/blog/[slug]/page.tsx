@@ -36,7 +36,8 @@ export async function generateStaticParams() {
   return posts.map((post) => ({ slug: post.slug }));
 }
 
-export const dynamicParams = false;
+// Posts published in KadoCMS after the last build render on first visit; unknown slugs 404 below.
+export const dynamicParams = true;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
