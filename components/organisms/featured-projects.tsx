@@ -5,7 +5,10 @@ import { format, localePath, type Locale } from "@/lib/i18n";
 import { getProjects } from "@/lib/kadocms";
 
 export async function FeaturedProjects({ lang }: { lang: Locale }) {
-  const projects = await getProjects(lang, 2);
+  // The home page shows work with a picture; projects without one stay on /projects.
+  const projects = (await getProjects(lang))
+    .filter((p) => p.thumbnail)
+    .slice(0, 2);
   const dict = getDictionary(lang);
 
   return (

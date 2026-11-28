@@ -30,7 +30,7 @@
     "tools": "Tools",
     "experience": "Experience",
     "education": "Education",
-    "awards": "Awards",
+    "awards": "Awards & certifications",
     "workstation": "Workstation",
     "inspiration": "Inspiration",
     "bookmarks": "Bookmarks",
@@ -50,6 +50,7 @@
     "newTab": "{label} (opens in a new tab)",
     "thumbnail": "{title} thumbnail",
     "screenshot": "{title} screenshot",
+    "techStack": "Tech stack",
     "readMore": "Read more about {title}"
   },
   "blog": {
@@ -63,7 +64,7 @@
   },
   "contact": {
     "title": "Let's connect",
-    "intro": "I'm always open to new opportunities and collaborations. Based in {location}, available worldwide.",
+    "intro": "Have a project in mind? I take on freelance web and mobile work. Based in {location}, working with clients anywhere.",
     "email": "Email"
   },
   "footer": {

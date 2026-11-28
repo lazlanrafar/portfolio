@@ -172,7 +172,7 @@ function toProject(e: Entry): Project {
   };
 }
 
-/** Newest first, in the order they were added (in English); every language keeps that order. */
+/** Newest project first (start date); undated projects follow in the order they were added. Every language keeps that order. */
 export async function getProjects(
   lang: Locale,
   limit = 100,
@@ -196,6 +196,10 @@ export async function getProjects(
         (order.get(b.document_id) ?? Infinity),
     );
   }
+  // Newest project first; undated ones keep the order above, after the dated ones (sort is stable).
+  entries = [...entries].sort((a, b) =>
+    (b.start_date ?? "").localeCompare(a.start_date ?? ""),
+  );
   return Promise.all(
     entries.slice(0, limit).map((e) => withBlur(toProject(e), e.thumbnail)),
   );

@@ -30,7 +30,7 @@
     "tools": "Teknologi",
     "experience": "Pengalaman",
     "education": "Pendidikan",
-    "awards": "Penghargaan",
+    "awards": "Penghargaan & sertifikasi",
     "workstation": "Perangkat Kerja",
     "inspiration": "Inspirasi",
     "bookmarks": "Bookmark",
@@ -50,6 +50,7 @@
     "newTab": "{label} (dibuka di tab baru)",
     "thumbnail": "Gambar {title}",
     "screenshot": "Tangkapan layar {title}",
+    "techStack": "Teknologi",
     "readMore": "Baca selengkapnya tentang {title}"
   },
   "blog": {
@@ -63,7 +64,7 @@
   },
   "contact": {
     "title": "Mari terhubung",
-    "intro": "Saya selalu terbuka untuk peluang dan kolaborasi baru. Berbasis di {location}, siap bekerja dengan siapa pun di mana pun.",
+    "intro": "Punya rencana proyek? Saya menerima pekerjaan freelance untuk web dan mobile. Berbasis di {location}, bisa bekerja dengan klien dari mana saja.",
     "email": "Email"
   },
   "footer": {

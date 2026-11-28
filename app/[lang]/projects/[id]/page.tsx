@@ -4,6 +4,7 @@ import { ArrowLeft, ExternalLink, BadgeCheck, Code } from "lucide-react";
 import { notFound } from "next/navigation";
 import { PageLayout } from "@/components/templates/page-layout";
 import { TableOfContents } from "@/components/molecules/table-of-contents";
+import { TechTag } from "@/components/molecules/tech-tag";
 import { getProject, getProjects, parseToc } from "@/lib/kadocms";
 import { getProfile } from "@/lib/profile";
 import { getDictionary, langFrom } from "@/lib/dictionary";
@@ -28,6 +29,10 @@ export async function generateStaticParams() {
   const projects = await getProjects("en");
   return projects.map((p) => ({ id: p.id }));
 }
+
+// The [lang] layout turns dynamicParams off; projects added in KadoCMS after the last build must
+// still render on first visit instead of 404 (unknown slugs hit notFound() below).
+export const dynamicParams = true;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
@@ -98,6 +103,9 @@ export default async function ProjectDetailPage({ params }: Props) {
               image: shareImage(project.thumbnail.url),
             }),
             ...(startYear && { dateCreated: String(startYear) }),
+            ...(project.skills.length > 0 && {
+              keywords: project.skills.join(", "),
+            }),
             creator: personRef(author, lang),
             ...(project.links.length > 0 && {
               sameAs: project.links.map((l) => l.url),
@@ -196,6 +204,21 @@ export default async function ProjectDetailPage({ params }: Props) {
                 </p>
               </div>
             </div>
+
+            {project.skills.length > 0 && (
+              <section aria-label={dict.projects.techStack} className="mb-6">
+                <h2 className="text-muted-foreground mb-2 text-xs font-medium">
+                  {dict.projects.techStack}
+                </h2>
+                <ul className="flex flex-wrap gap-2">
+                  {project.skills.map((skill) => (
+                    <li key={skill}>
+                      <TechTag label={skill} />
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
 
             <div
               className="prose prose-sm prose-neutral max-w-none dark:prose-invert

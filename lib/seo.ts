@@ -111,9 +111,8 @@ export const personRef = (profile: Profile, lang: Locale) => ({
   url: pageUrl(lang, "/about"),
 });
 
-/** The site owner in full: who they are, where, what they know, where they work and studied. */
+/** The site owner in full: who they are, where, what they know and where they studied. No employer: the site is for freelance clients. */
 export function personLd(profile: Profile, lang: Locale) {
-  const current = profile.experience.find((x) => x.current);
   return {
     "@type": "Person",
     "@id": PERSON_ID,
@@ -129,9 +128,6 @@ export function personLd(profile: Profile, lang: Locale) {
     }),
     sameAs: profile.socials.map((s) => s.url),
     knowsAbout: profile.skillCategories.flatMap((c) => c.skills),
-    ...(current && {
-      worksFor: { "@type": "Organization", name: current.company },
-    }),
     alumniOf: profile.education.map((e) => ({
       "@type": "CollegeOrUniversity",
       name: e.institution,

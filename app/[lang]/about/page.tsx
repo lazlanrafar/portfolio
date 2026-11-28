@@ -10,6 +10,7 @@ import { format } from "@/lib/i18n";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { JsonLd } from "@/components/atoms/json-ld";
+import { CtaSection } from "@/components/organisms/cta-section";
 import {
   pageUrl,
   breadcrumbLd,
@@ -48,7 +49,6 @@ export default async function AboutPage({ params }: Props) {
   const dict = getDictionary(lang);
   const {
     longBio,
-    experience,
     education,
     awards,
     techItems,
@@ -106,25 +106,6 @@ export default async function AboutPage({ params }: Props) {
                 <TechIcon id={item.id} />
                 {item.name}
               </span>
-            ))}
-          </div>
-        </div>
-
-        <div className="w-full space-y-4">
-          <div className="flex h-8 w-full items-center">
-            <h2 className="text-foreground text-sm font-bold uppercase leading-none">
-              {dict.about.experience}
-            </h2>
-          </div>
-          <div className="flex w-full flex-col">
-            {experience.map((item, i) => (
-              <WorkCard
-                key={i}
-                role={item.role}
-                company={item.company}
-                period={item.period}
-                country={item.country}
-              />
             ))}
           </div>
         </div>
@@ -191,53 +172,59 @@ export default async function AboutPage({ params }: Props) {
           </ul>
         </div>
 
-        <div className="w-full space-y-4">
-          <div className="flex h-8 w-full items-center">
-            <h2 className="text-foreground text-sm font-bold uppercase leading-none">
-              {dict.about.inspiration}
-            </h2>
+        {inspirationItems.length > 0 && (
+          <div className="w-full space-y-4">
+            <div className="flex h-8 w-full items-center">
+              <h2 className="text-foreground text-sm font-bold uppercase leading-none">
+                {dict.about.inspiration}
+              </h2>
+            </div>
+            <ul className="flex flex-col gap-y-2">
+              {inspirationItems.map((item, i) => (
+                <li
+                  key={i}
+                  className="flex flex-col items-start text-sm sm:flex-row"
+                >
+                  <div className="mb-1 flex items-center sm:mb-0">
+                    <p className="text-muted-foreground w-28 shrink-0">
+                      {item.category}
+                    </p>
+                    <ArrowRight className="text-foreground mx-3 hidden size-3 sm:block" />
+                  </div>
+                  <div className="flex flex-wrap items-center gap-x-0">
+                    {item.items.map((person, j) => (
+                      <Link
+                        key={j}
+                        href={person.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-foreground font-medium underline-offset-2 hover:underline"
+                      >
+                        {person.name}
+                        {j < item.items.length - 1 && (
+                          <span className="mr-1">,</span>
+                        )}
+                      </Link>
+                    ))}
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
-          <ul className="flex flex-col gap-y-2">
-            {inspirationItems.map((item, i) => (
-              <li
-                key={i}
-                className="flex flex-col items-start text-sm sm:flex-row"
-              >
-                <div className="mb-1 flex items-center sm:mb-0">
-                  <p className="text-muted-foreground w-28 shrink-0">
-                    {item.category}
-                  </p>
-                  <ArrowRight className="text-foreground mx-3 hidden size-3 sm:block" />
-                </div>
-                <div className="flex flex-wrap items-center gap-x-0">
-                  {item.items.map((person, j) => (
-                    <Link
-                      key={j}
-                      href={person.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-foreground font-medium underline-offset-2 hover:underline"
-                    >
-                      {person.name}
-                      {j < item.items.length - 1 && (
-                        <span className="mr-1">,</span>
-                      )}
-                    </Link>
-                  ))}
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
+        )}
 
-        <div className="relative w-full space-y-4">
-          <div className="flex h-8 w-full items-center">
-            <h2 className="text-foreground text-sm font-bold uppercase leading-none">
-              {dict.about.bookmarks}
-            </h2>
+        {bookmarkItems.length > 0 && (
+          <div className="relative w-full space-y-4">
+            <div className="flex h-8 w-full items-center">
+              <h2 className="text-foreground text-sm font-bold uppercase leading-none">
+                {dict.about.bookmarks}
+              </h2>
+            </div>
+            <BookmarkList items={bookmarkItems} labels={dict.bookmarks} />
           </div>
-          <BookmarkList items={bookmarkItems} labels={dict.bookmarks} />
-        </div>
+        )}
+
+        <CtaSection lang={lang} />
       </SectionWrapper>
     </PageLayout>
   );
