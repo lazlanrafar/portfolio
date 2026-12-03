@@ -2,8 +2,7 @@
 	import PageHead from '#lib/components/layout/page-head.svelte';
 	import HeroSection from '#lib/features/home/components/hero-section.svelte';
 	import FeaturedProjects from '#lib/features/home/components/featured-projects.svelte';
-	import HomeSkillsSection from '#lib/features/home/components/home-skills-section.svelte';
-	import ProcessSection from '#lib/features/home/components/process-section.svelte';
+	import HomeCapabilitiesSection from '#lib/features/home/components/home-capabilities-section.svelte';
 	import HomeCtaSection from '#lib/features/home/components/home-cta-section.svelte';
 	import type { PageData } from './$types';
 
@@ -25,22 +24,21 @@
 		totalProjects={data.totalProjects}
 		dict={data.dict}
 	/>
-	<HomeSkillsSection
-		title={data.dict.home.skills}
+	<HomeCapabilitiesSection
+		skillsTitle={data.dict.home.skills}
 		toolsTitle={data.dict.about.tools}
 		categories={data.profile.skillCategories}
 		techItems={data.profile.techItems}
-	/>
-	<ProcessSection
-		items={data.profile.processItems}
-		title={data.dict.home.process}
-		intro={data.dict.home.processIntro}
+		processTitle={data.dict.home.process}
+		processIntro={data.dict.home.processIntro}
+		processItems={data.profile.processItems}
 	/>
 	<HomeCtaSection
 		lang={data.lang}
 		title={data.dict.home.connect}
 		tagline={data.dict.footer.tagline}
 		ctaLabel={data.dict.nav.contact}
+		email={data.profile.email}
 		social={data.profile.social}
 	/>
 </div>

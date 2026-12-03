@@ -17,18 +17,18 @@
 </script>
 
 <section class="section-band" aria-label={dict.home.selectedWork}>
-	<!-- ASTHA Split Header Bar -->
+	<!-- Compact Split Header -->
 	<div class="band-head">
 		<div class="band-head-left">
-			<span class="font-mono text-[11px] uppercase tracking-widest text-primary">[01]</span>
+			<span class="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">[01]</span>
 			<h2 class="band-h2">{dict.home.selectedWork}</h2>
 		</div>
 		<a
 			href={localePath(lang, '/projects')}
 			aria-label={dict.home.allProjects}
-			class="band-head-cta font-mono text-xs uppercase tracking-wider"
+			class="band-head-cta font-mono text-[11px] uppercase tracking-wider"
 		>
-			<div class="flex flex-col gap-1">
+			<div class="flex flex-col gap-0.5">
 				<span class="text-muted-foreground text-[10px]">
 					{format(dict.projects.count, { count: totalProjects })}
 				</span>
@@ -41,49 +41,45 @@
 		</a>
 	</div>
 
-	<!-- ASTHA 2x2 Architectural Bordered Work Grid -->
-	<div class="work-grid">
+	<!-- Single-Row 4-Column Bordered Project Strip -->
+	<div class="work-grid-4">
 		{#each projects as project, i (project.id)}
 			<a
 				href={localePath(lang, `/projects/${project.id}`)}
 				aria-label={format(dict.projects.readMore, { title: project.title })}
-				class="group/card work-cell"
+				class="group/card work-col"
 			>
-				<div class="work-cell-head font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-					<span>[0{i + 1}]</span>
-					<span class="transition-transform duration-300 group-hover/card:translate-x-1 group-hover/card:text-primary">
-						VIEW CASE →
+				<div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+					<span>0{i + 1}</span>
+					<span class="transition-transform duration-200 group-hover/card:translate-x-0.5 group-hover/card:text-foreground">
+						↗
 					</span>
 				</div>
 
-				<div class="work-thumb border border-border bg-muted aspect-video w-full overflow-hidden">
+				<div class="border-border bg-muted aspect-video w-full overflow-hidden border">
 					{#if project.thumbnail}
 						<BlurImage
 							src={project.thumbnail.url}
 							alt={`Thumbnail for ${project.title}`}
 							blurDataURL={project.thumbnail.blurDataURL}
-							priority={i < 2}
+							priority={i < 4}
 							class="anim grayscale group-hover/card:scale-105 group-hover/card:grayscale-0"
 						/>
 					{:else}
-						<div class="text-muted-foreground flex h-full w-full items-center justify-center p-4 text-sm font-semibold">
+						<div class="text-muted-foreground flex h-full w-full items-center justify-center p-3 text-center text-xs font-semibold">
 							{project.title}
 						</div>
 					{/if}
 				</div>
 
-				<div class="space-y-2">
-					<h3 class="text-foreground text-base font-semibold leading-snug group-hover/card:text-primary transition-colors">
+				<div class="space-y-1.5">
+					<h3 class="text-foreground line-clamp-2 text-sm font-semibold leading-snug group-hover/card:underline underline-offset-2">
 						{project.title}
 					</h3>
 					{#if project.skills.length > 0}
-						<div class="flex flex-wrap gap-1.5">
-							{#each project.skills.slice(0, 5) as skill (skill)}
-								<span class="border-border bg-muted text-muted-foreground border px-2 py-0.5 font-mono text-[10px] uppercase">
-									{skill}
-								</span>
-							{/each}
-						</div>
+						<p class="text-muted-foreground line-clamp-1 font-mono text-[10px] uppercase">
+							{project.skills.slice(0, 3).join(' · ')}
+						</p>
 					{/if}
 				</div>
 			</a>
@@ -99,25 +95,24 @@
 	}
 
 	.band-head-left {
-		padding: 20px 24px;
+		padding: 16px 24px;
 		border-right: 1px solid hsl(var(--border));
 		display: flex;
-		flex-direction: column;
-		gap: 6px;
+		align-items: baseline;
+		gap: 12px;
 	}
 
 	.band-h2 {
-		font-size: clamp(1.5rem, 2.7vw, 2.25rem);
-		font-weight: 600;
-		letter-spacing: -0.028em;
+		font-size: clamp(1.1rem, 1.8vw, 1.45rem);
+		font-weight: 700;
+		letter-spacing: -0.02em;
 		text-transform: uppercase;
-		line-height: 0.98;
+		line-height: 1;
 		color: hsl(var(--foreground));
 	}
 
 	.band-head-cta {
-		padding: 18px 20px;
-		font-size: 11px;
+		padding: 12px 20px;
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
@@ -126,12 +121,11 @@
 	}
 
 	.band-head-cta:hover {
-		background-color: hsl(var(--primary) / 0.08);
+		background-color: hsl(var(--muted));
 	}
 
 	.band-cta-arrow {
-		font-size: 18px;
-		color: hsl(var(--primary));
+		font-size: 14px;
 		transition: transform 0.25s var(--ease-out);
 	}
 
@@ -139,40 +133,44 @@
 		transform: translateX(4px);
 	}
 
-	.work-grid {
+	.work-grid-4 {
 		display: grid;
-		grid-template-columns: repeat(2, 1fr);
+		grid-template-columns: repeat(4, minmax(0, 1fr));
 	}
 
-	.work-cell {
-		padding: 24px 32px 28px;
+	.work-col {
+		padding: 18px 20px 22px;
 		border-right: 1px solid hsl(var(--border));
-		border-bottom: 1px solid hsl(var(--border));
 		display: flex;
 		flex-direction: column;
-		gap: 16px;
-		transition: background-color 0.25s var(--ease-out);
+		gap: 12px;
+		min-width: 0;
+		transition: background-color 0.2s var(--ease-out);
 	}
 
-	.work-cell:hover {
-		background-color: hsl(var(--muted) / 0.45);
-	}
-
-	.work-cell:nth-child(2n) {
+	.work-col:last-child {
 		border-right: 0;
 	}
 
-	.work-cell:nth-last-child(-n + 2) {
-		border-bottom: 0;
+	.work-col:hover {
+		background-color: hsl(var(--muted) / 0.55);
 	}
 
-	.work-cell-head {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
+	@media (max-width: 1024px) {
+		.work-grid-4 {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.work-col:nth-child(2n) {
+			border-right: 0;
+		}
+
+		.work-col:nth-child(-n + 2) {
+			border-bottom: 1px solid hsl(var(--border));
+		}
 	}
 
-	@media (max-width: 768px) {
+	@media (max-width: 640px) {
 		.band-head {
 			grid-template-columns: 1fr;
 		}
@@ -180,24 +178,20 @@
 		.band-head-left {
 			border-right: 0;
 			border-bottom: 1px solid hsl(var(--border));
-			padding: 22px 20px;
+			padding: 16px 18px;
 		}
 
-		.band-head-cta {
-			padding: 18px 20px;
-		}
-
-		.work-grid {
+		.work-grid-4 {
 			grid-template-columns: 1fr;
 		}
 
-		.work-cell {
+		.work-col {
 			border-right: 0;
 			border-bottom: 1px solid hsl(var(--border));
-			padding: 20px;
+			padding: 18px;
 		}
 
-		.work-cell:last-child {
+		.work-col:last-child {
 			border-bottom: 0;
 		}
 	}

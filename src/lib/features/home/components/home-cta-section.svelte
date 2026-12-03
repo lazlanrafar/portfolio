@@ -7,7 +7,7 @@
 	type SocialName = 'mail' | 'github' | 'linkedin' | 'instagram';
 
 	const COLOR_VARIANT: Record<SocialName, string> = {
-		mail: 'hover:bg-primary hover:text-primary-foreground',
+		mail: 'hover:bg-foreground hover:text-background',
 		github: 'hover:bg-[#000000] hover:text-white dark:hover:bg-white dark:hover:text-black',
 		linkedin: 'hover:bg-[#0077B5] hover:text-white',
 		instagram: 'hover:bg-[#E1306C] hover:text-white'
@@ -20,12 +20,14 @@
 		title,
 		tagline,
 		ctaLabel,
+		email,
 		social
 	}: {
 		lang: Locale;
 		title: string;
 		tagline: string;
 		ctaLabel: string;
+		email: string;
 		social: Record<string, string | undefined>;
 	} = $props();
 
@@ -39,182 +41,126 @@
 </script>
 
 <section class="section-band cta-band" aria-label={title}>
-	<!-- ASTHA Coordinate Grid Overlay -->
-	<div class="cta-grid">
-		<div class="cta-cell cta-cell--side">
-			<span class="coord coord--bl font-mono text-[10px]">[0,246]</span>
-		</div>
-
-		<div class="cta-cell cta-cell--center">
-			<span class="coord coord--tl font-mono text-[10px]">[831,0]</span>
+	<div class="cta-split">
+		<div class="cta-left">
+			<span class="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">[04]</span>
 			<h2 class="cta-title">{title}</h2>
-			<p class="text-muted-foreground max-w-md text-center text-sm md:text-base">{tagline}</p>
-			<a
-				href={localePath(lang, '/contact')}
-				class="btn-draft font-mono text-xs uppercase tracking-wider"
-			>
-				<span class="btn-draft-label">
+			<p class="text-muted-foreground max-w-md text-sm leading-relaxed">{tagline}</p>
+			<div class="flex flex-wrap items-center gap-3 pt-2">
+				<a
+					href={localePath(lang, '/contact')}
+					class="cta-btn font-mono text-[11px] uppercase tracking-wider"
+				>
 					<span class="roll-label">
 						<span>{ctaLabel}</span>
 						<span aria-hidden="true">{ctaLabel}</span>
 					</span>
-				</span>
-				<span class="btn-draft-arrow" aria-hidden="true">→</span>
-			</a>
+					<span aria-hidden="true">→</span>
+				</a>
+				<a
+					href="mailto:{email}"
+					class="font-mono text-[11px] text-muted-foreground hover:text-foreground underline-offset-4 hover:underline"
+				>
+					{email}
+				</a>
+			</div>
 		</div>
 
-		<div class="cta-cell cta-cell--side">
-			<span class="coord coord--tl font-mono text-[10px]">[2303,0]</span>
+		<div class="cta-right">
+			{#each links as item (item.name)}
+				<a
+					href={item.href}
+					target={item.external ? '_blank' : undefined}
+					rel={item.external ? 'noopener noreferrer' : undefined}
+					aria-label={item.name}
+					class={cn(
+						'anim social-box font-mono text-[11px] uppercase tracking-wider text-muted-foreground',
+						COLOR_VARIANT[item.name]
+					)}
+				>
+					{#if item.name === 'mail'}
+						<Icon name="mail" class="size-4" />
+					{:else}
+						<SocialIcons network={item.name} class="size-4" />
+					{/if}
+					<span>{item.name}</span>
+				</a>
+			{/each}
 		</div>
-	</div>
-
-	<!-- Bottom 4-Column Bordered Social Strip -->
-	<div class="social-strip">
-		{#each links as item (item.name)}
-			<a
-				href={item.href}
-				target={item.external ? '_blank' : undefined}
-				rel={item.external ? 'noopener noreferrer' : undefined}
-				aria-label={item.name}
-				class={cn(
-					'anim group social-tile font-mono text-[11px] uppercase tracking-wider text-muted-foreground',
-					COLOR_VARIANT[item.name]
-				)}
-			>
-				{#if item.name === 'mail'}
-					<Icon name="mail" class="size-4" />
-				{:else}
-					<SocialIcons network={item.name} class="size-4" />
-				{/if}
-				<span>{item.name}</span>
-			</a>
-		{/each}
 	</div>
 </section>
 
 <style>
-	.cta-grid {
+	.cta-split {
 		display: grid;
-		grid-template-columns: 20% 60% 20%;
-		border-bottom: 1px solid hsl(var(--border));
+		grid-template-columns: 56% 44%;
 	}
 
-	.cta-cell {
-		position: relative;
-		border-right: 1px dashed hsl(var(--border));
-	}
-
-	.cta-cell:last-child {
-		border-right: 0;
-	}
-
-	.cta-cell--center {
-		padding: 64px 32px;
+	.cta-left {
+		padding: 32px 28px;
+		border-right: 1px solid hsl(var(--border));
 		display: flex;
 		flex-direction: column;
-		align-items: center;
-		gap: 20px;
+		gap: 10px;
 	}
 
 	.cta-title {
-		font-size: clamp(2rem, 4vw, 3.2rem);
+		font-size: clamp(1.6rem, 2.8vw, 2.4rem);
 		font-weight: 700;
 		letter-spacing: -0.03em;
 		text-transform: uppercase;
 		line-height: 1;
-		text-align: center;
 		color: hsl(var(--foreground));
 	}
 
-	.coord {
-		position: absolute;
-		color: hsl(var(--muted-foreground));
-		user-select: none;
-	}
-
-	.coord--tl {
-		top: 10px;
-		left: 12px;
-	}
-
-	.coord--bl {
-		bottom: 10px;
-		left: 12px;
-	}
-
-	.btn-draft {
+	.cta-btn {
 		display: inline-flex;
-		align-items: stretch;
-		border: 1px solid hsl(var(--primary));
+		align-items: center;
+		gap: 10px;
+		padding: 10px 18px;
 		background-color: hsl(var(--primary));
 		color: hsl(var(--primary-foreground));
+		border: 1px solid hsl(var(--primary));
 		font-weight: 600;
-		transition:
-			background-color 0.2s var(--ease-out),
-			border-color 0.2s var(--ease-out);
+		transition: opacity 0.2s var(--ease-out);
 	}
 
-	.btn-draft:hover {
-		background-color: hsl(var(--foreground));
-		border-color: hsl(var(--foreground));
-		color: hsl(var(--background));
+	.cta-btn:hover {
+		opacity: 0.85;
 	}
 
-	.btn-draft-label {
-		padding: 12px 20px;
-		display: flex;
-		align-items: center;
-	}
-
-	.btn-draft-arrow {
-		padding: 12px 16px;
-		border-left: 1px solid hsl(var(--primary-foreground) / 0.25);
-		display: flex;
-		align-items: center;
-	}
-
-	.social-strip {
+	.cta-right {
 		display: grid;
-		grid-template-columns: repeat(4, 1fr);
+		grid-template-columns: repeat(2, 1fr);
 	}
 
-	.social-tile {
-		height: 56px;
+	.social-box {
+		min-height: 84px;
 		border-right: 1px solid hsl(var(--border));
+		border-bottom: 1px solid hsl(var(--border));
 		display: flex;
 		align-items: center;
 		justify-content: center;
 		gap: 8px;
 	}
 
-	.social-tile:last-child {
+	.social-box:nth-child(2n) {
 		border-right: 0;
 	}
 
-	@media (max-width: 768px) {
-		.cta-grid {
+	.social-box:nth-last-child(-n + 2) {
+		border-bottom: 0;
+	}
+
+	@media (max-width: 820px) {
+		.cta-split {
 			grid-template-columns: 1fr;
 		}
 
-		.cta-cell--side {
-			display: none;
-		}
-
-		.cta-cell--center {
-			padding: 44px 20px;
+		.cta-left {
 			border-right: 0;
-		}
-
-		.social-strip {
-			grid-template-columns: repeat(2, 1fr);
-		}
-
-		.social-tile:nth-child(2n) {
-			border-right: 0;
-		}
-
-		.social-tile:nth-child(-n + 2) {
 			border-bottom: 1px solid hsl(var(--border));
+			padding: 24px 20px;
 		}
 	}
 </style>

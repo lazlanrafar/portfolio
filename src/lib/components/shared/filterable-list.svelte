@@ -7,7 +7,7 @@
 	import { format } from '#lib/utils/i18n.js';
 	import type { FilterLabels } from '#lib/types/index.js';
 
-	const TAG_LIMIT = 10;
+	const TAG_LIMIT = 12;
 
 	let {
 		items,
@@ -25,7 +25,6 @@
 	let tag = $state(page.url.searchParams.get('tag') ?? '');
 	let showAllTags = $state(false);
 
-	// Sync only after real navigation (e.g. back/forward or route change), never mid-typing
 	afterNavigate(({ to }) => {
 		if (!to) return;
 		query = to.url.searchParams.get('q') ?? '';
@@ -75,11 +74,10 @@
 	const filtered = $derived(!!query || !!tag);
 </script>
 
-<div class="w-full space-y-6">
-	<div class="space-y-3">
-		<label
-			class="border-border focus-within:border-foreground/40 anim flex h-9 w-full items-center gap-2 border px-3"
-		>
+<div class="w-full">
+	<!-- Search & Count Control Bar -->
+	<div class="filter-bar">
+		<label class="filter-search">
 			<Icon name="search" class="text-muted-foreground size-4 shrink-0" />
 			<input
 				type="search"
@@ -101,81 +99,135 @@
 			{/if}
 		</label>
 
-		{#if tags.length > 0}
-			<div class="flex flex-wrap gap-1.5" role="group" aria-label={labels.group}>
-				<button
-					type="button"
-					onclick={() => updateFilters({ tag: '' })}
-					aria-pressed={!tag}
-					class={cn(
-						'anim h-6 cursor-pointer border px-2 text-xs font-medium',
-						!tag
-							? 'border-foreground bg-foreground text-background'
-							: 'border-border bg-muted text-muted-foreground hover:text-foreground'
-					)}
-				>
-					{labels.all}
-				</button>
-
-				{#each visibleTags as t (t)}
-					{@const active = tag === t}
-					<button
-						type="button"
-						onclick={() => updateFilters({ tag: active ? '' : t })}
-						aria-pressed={active}
-						class={cn(
-							'anim h-6 cursor-pointer border px-2 text-xs font-medium',
-							active
-								? 'border-foreground bg-foreground text-background'
-								: 'border-border bg-muted text-muted-foreground hover:text-foreground'
-						)}
-					>
-						{t}
-					</button>
-				{/each}
-
-				{#if tags.length > TAG_LIMIT}
-					<button
-						type="button"
-						onclick={() => (showAllTags = !showAllTags)}
-						class="text-muted-foreground hover:text-foreground anim cursor-pointer px-1 text-xs font-medium"
-					>
-						{showAllTags
-							? labels.less
-							: labels.more.replace('{count}', String(tags.length - TAG_LIMIT))}
-					</button>
-				{/if}
-			</div>
-		{/if}
+		<div class="filter-count font-mono text-[11px] uppercase tracking-wider text-muted-foreground" aria-live="polite">
+			{format(filtered ? labels.countOf : labels.count, {
+				shown: matches.length,
+				total: items.length,
+				count: items.length,
+				noun: items.length === 1 ? labels.nounOne : labels.noun
+			})}
+		</div>
 	</div>
 
-	<p class="text-muted-foreground text-xs" aria-live="polite">
-		{format(filtered ? labels.countOf : labels.count, {
-			shown: matches.length,
-			total: items.length,
-			count: items.length,
-			noun: items.length === 1 ? labels.nounOne : labels.noun
-		})}
-	</p>
+	<!-- Tag Chip Strip -->
+	{#if tags.length > 0}
+		<div class="filter-tags" role="group" aria-label={labels.group}>
+			<button
+				type="button"
+				onclick={() => updateFilters({ tag: '' })}
+				aria-pressed={!tag}
+				class={cn(
+					'anim h-6.5 cursor-pointer border px-2 font-mono text-[10px] uppercase tracking-wider font-medium',
+					!tag
+						? 'border-foreground bg-foreground text-background'
+						: 'border-border bg-background text-muted-foreground hover:text-foreground'
+				)}
+			>
+				{labels.all}
+			</button>
 
+			{#each visibleTags as t (t)}
+				{@const active = tag === t}
+				<button
+					type="button"
+					onclick={() => updateFilters({ tag: active ? '' : t })}
+					aria-pressed={active}
+					class={cn(
+						'anim h-6.5 cursor-pointer border px-2 font-mono text-[10px] uppercase tracking-wider font-medium',
+						active
+							? 'border-foreground bg-foreground text-background'
+							: 'border-border bg-background text-muted-foreground hover:text-foreground'
+					)}
+				>
+					{t}
+				</button>
+			{/each}
+
+			{#if tags.length > TAG_LIMIT}
+				<button
+					type="button"
+					onclick={() => (showAllTags = !showAllTags)}
+					class="text-muted-foreground hover:text-foreground anim cursor-pointer px-1.5 font-mono text-[10px] uppercase tracking-wider font-medium"
+				>
+					{showAllTags
+						? labels.less
+						: labels.more.replace('{count}', String(tags.length - TAG_LIMIT))}
+				</button>
+			{/if}
+		</div>
+	{/if}
+
+	<!-- Results -->
 	{#if matches.length > 0}
 		<div class={listClassName}>
 			{#each matches as item, index (item.id)}
-				<div class="contents">
-					{@render renderItem(item, index)}
-				</div>
+				{@render renderItem(item, index)}
 			{/each}
 		</div>
 	{:else}
-		<div class="text-muted-foreground space-y-2 py-8 text-center text-sm">
+		<div class="text-muted-foreground space-y-2 py-16 text-center text-sm">
 			<p>{labels.noMatch}</p>
 			<button
 				type="button"
 				onclick={() => updateFilters({ query: '', tag: '' })}
-				class="text-foreground cursor-pointer font-medium underline-offset-2 hover:underline"
+				class="text-foreground cursor-pointer font-mono text-xs uppercase tracking-wider font-semibold underline-offset-4 hover:underline"
 			>
 				{labels.clear}
 			</button>
 		</div>
 	{/if}
 </div>
+
+<style>
+	.filter-bar {
+		display: grid;
+		grid-template-columns: 1fr 220px;
+		border-bottom: 1px solid hsl(var(--border));
+	}
+
+	.filter-search {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		padding: 12px 24px;
+		border-right: 1px solid hsl(var(--border));
+	}
+
+	.filter-count {
+		display: flex;
+		align-items: center;
+		justify-content: flex-end;
+		padding: 12px 24px;
+		background-color: hsl(var(--muted) / 0.35);
+	}
+
+	.filter-tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+		padding: 12px 24px;
+		border-bottom: 1px solid hsl(var(--border));
+		background-color: hsl(var(--muted) / 0.25);
+	}
+
+	@media (max-width: 768px) {
+		.filter-bar {
+			grid-template-columns: 1fr;
+		}
+
+		.filter-search {
+			border-right: 0;
+			border-bottom: 1px solid hsl(var(--border));
+			padding: 12px 18px;
+		}
+
+		.filter-count {
+			justify-content: flex-start;
+			padding: 10px 18px;
+		}
+
+		.filter-tags {
+			padding: 12px 18px;
+		}
+	}
+</style>

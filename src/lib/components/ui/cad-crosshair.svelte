@@ -87,7 +87,7 @@
 		left: -3px;
 		width: 7px;
 		height: 7px;
-		border: 1px solid hsl(var(--primary) / 0.55);
+		border: 1px solid hsl(var(--foreground) / 0.5);
 		background-color: transparent;
 		will-change: transform;
 	}

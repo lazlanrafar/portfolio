@@ -105,7 +105,7 @@
 			<svg
 				xmlns="http://www.w3.org/2000/svg"
 				viewBox="0 0 24 24"
-				fill="hsl(var(--primary))"
+				fill="#1db7f9"
 				stroke="hsl(var(--background))"
 				stroke-width="1.5"
 				stroke-linecap="round"
@@ -375,6 +375,10 @@
 		color: hsl(var(--primary));
 	}
 
+	.nav-cell.is-current .nav-trigger--brand {
+		color: hsl(var(--primary-foreground));
+	}
+
 	.nav-trigger {
 		position: relative;
 		width: 100%;
@@ -402,13 +406,14 @@
 	}
 
 	.nav-trigger--brand {
-		color: hsl(var(--primary));
+		background-color: hsl(var(--primary));
+		color: hsl(var(--primary-foreground));
 		font-weight: 600;
 	}
 
 	.nav-trigger--brand:hover {
-		color: hsl(var(--primary));
-		background-color: hsl(var(--primary) / 0.08);
+		background-color: hsl(var(--foreground) / 0.85);
+		color: hsl(var(--background));
 	}
 
 	.active-dot {
@@ -417,7 +422,7 @@
 		bottom: 6px;
 		width: 5px;
 		height: 5px;
-		background-color: hsl(var(--primary));
+		background-color: hsl(var(--foreground));
 	}
 
 	.active-sq {
@@ -426,7 +431,7 @@
 		left: 50%;
 		width: 8px;
 		height: 8px;
-		background-color: hsl(var(--primary));
+		background-color: hsl(var(--foreground));
 		transform: translate(-50%, -50%);
 	}
 
@@ -449,7 +454,7 @@
 		bottom: 6px;
 		font-size: 12px;
 		line-height: 1;
-		color: hsl(var(--primary));
+		color: hsl(var(--primary-foreground));
 		transition: transform 0.25s var(--ease-out);
 	}
 
