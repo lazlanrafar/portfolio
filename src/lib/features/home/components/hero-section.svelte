@@ -45,7 +45,13 @@
 	function togglePin(id: string) {
 		activePinId = activePinId === id ? null : id;
 	}
+
+	function handleKeydown(e: KeyboardEvent) {
+		if (e.key === 'Escape' && activePinId) activePinId = null;
+	}
 </script>
+
+<svelte:window onkeydown={handleKeydown} />
 
 <section class="section-band hero-section" aria-label={profile.name}>
 	<!-- Upper ASTHA Drafting Stage with Ruler Ticks & Interactive Blueprint Schematic -->

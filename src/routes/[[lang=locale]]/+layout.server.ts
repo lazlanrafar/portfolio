@@ -1,3 +1,4 @@
+import { dev } from '$app/env';
 import type { LayoutServerLoad } from './$types';
 import { NAV_LINKS } from '#lib/constants/site-config.js';
 import { getProfile } from '#lib/server/profile.js';
@@ -10,9 +11,11 @@ export const load: LayoutServerLoad = async ({ params, setHeaders }) => {
 	const dict = getDictionary(lang);
 	const nav = NAV_LINKS.map(({ href, key }) => ({ href, label: dict.nav[key] }));
 
-	setHeaders({
-		'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400'
-	});
+	if (!dev) {
+		setHeaders({
+			'Cache-Control': 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400'
+		});
+	}
 
 	return {
 		lang,

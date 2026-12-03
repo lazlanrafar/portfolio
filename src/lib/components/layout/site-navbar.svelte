@@ -201,6 +201,7 @@
 								href={localePath(loc, currentPath)}
 								hreflang={loc}
 								lang={loc}
+								data-sveltekit-preload-data="off"
 								onclick={() => rememberLocale(loc)}
 								aria-current={loc === lang ? 'true' : undefined}
 								class={cn(
@@ -291,6 +292,7 @@
 						href={localePath(loc, currentPath)}
 						hreflang={loc}
 						lang={loc}
+						data-sveltekit-preload-data="off"
 						onclick={() => rememberLocale(loc)}
 						class={cn(
 							'mob-lang-btn font-mono text-[11px] uppercase',
