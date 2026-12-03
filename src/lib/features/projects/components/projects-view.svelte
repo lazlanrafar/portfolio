@@ -1,5 +1,5 @@
 <script lang="ts">
-	import BlurImage from '#lib/components/ui/blur-image.svelte';
+	import InkThumbnail from '#lib/components/ui/ink-thumbnail.svelte';
 	import FilterableList from '#lib/components/shared/filterable-list.svelte';
 	import { filterLabels } from '#lib/utils/dictionary.js';
 	import { format, localePath, splitAround, type Locale } from '#lib/utils/i18n.js';
@@ -70,12 +70,12 @@
 
 					<div class="border-border bg-muted aspect-video w-full overflow-hidden border">
 						{#if project.thumbnail}
-							<BlurImage
+							<InkThumbnail
+								id={project.id}
 								src={project.thumbnail.url}
 								alt={`Thumbnail for ${project.title}`}
 								blurDataURL={project.thumbnail.blurDataURL}
 								priority={index < 4}
-								class="anim grayscale group-hover/card:scale-105 group-hover/card:grayscale-0"
 							/>
 						{:else}
 							<div
