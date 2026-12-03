@@ -43,7 +43,7 @@
 <section class="section-band cta-band" aria-label={title}>
 	<div class="cta-split">
 		<div class="cta-left">
-			<span class="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">[04]</span>
+			<span class="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">[CONNECT]</span>
 			<h2 class="cta-title">{title}</h2>
 			<p class="text-muted-foreground max-w-md text-sm leading-relaxed">{tagline}</p>
 			<div class="flex flex-wrap items-center gap-3 pt-2">

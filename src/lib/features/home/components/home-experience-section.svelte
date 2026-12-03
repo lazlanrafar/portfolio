@@ -15,13 +15,13 @@
 	} = $props();
 </script>
 
-<!-- [04] Software Engineering Experience Ledger -->
+<!-- [03] Software Engineering Experience Ledger -->
 {#if experience.length > 0}
 	<section class="section-band exp-band" aria-label={dict.about.experience}>
 		<div class="band-head">
 			<div class="band-head-left">
 				<span class="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-					[04 · {dict.about.experience}]
+					[03 · {dict.about.experience}]
 				</span>
 				<h2 class="band-h2">{dict.about.experience}</h2>
 			</div>
@@ -70,13 +70,13 @@
 	</section>
 {/if}
 
-<!-- [05] Latest Technical Writing / Engineering Notes -->
+<!-- [04] Latest Technical Writing / Engineering Notes -->
 {#if latestPosts.length > 0}
 	<section class="section-band notes-band" aria-label={dict.home.latestWriting}>
 		<div class="band-head">
 			<div class="band-head-left">
 				<span class="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-					[05 · {dict.blog.title}]
+					[04 · {dict.blog.title}]
 				</span>
 				<h2 class="band-h2">{dict.home.latestWriting}</h2>
 			</div>

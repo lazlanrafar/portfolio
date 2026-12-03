@@ -16,10 +16,10 @@
 
 <section class="section-band cap-band" aria-label="{skillsTitle} & {toolsTitle}">
 	<div class="cap-grid">
-		<!-- Left Column: [03] Categorized Engineering Skills -->
+		<!-- Left Column: [02] Categorized Engineering Skills -->
 		<div class="cap-col cap-col--left">
 			<div class="cap-head">
-				<span class="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">[03]</span>
+				<span class="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">[02]</span>
 				<h2 class="cap-h2">{skillsTitle}</h2>
 			</div>
 

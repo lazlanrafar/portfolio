@@ -27,12 +27,6 @@
 		totalProjects={data.totalProjects}
 		dict={data.dict}
 	/>
-	<HomeProcessSection
-		title={data.dict.home.process}
-		intro={data.dict.home.processIntro}
-		scrollHint={data.dict.home.scrollHint}
-		items={data.profile.processItems}
-	/>
 	<HomeCapabilitiesSection
 		skillsTitle={data.dict.home.skills}
 		toolsTitle={data.dict.about.tools}
@@ -48,6 +42,12 @@
 	<HomeStatementSection
 		phrase1={data.dict.home.statement1}
 		phrase2={data.dict.home.statement2}
+	/>
+	<HomeProcessSection
+		title={data.dict.home.process}
+		intro={data.dict.home.processIntro}
+		scrollHint={data.dict.home.scrollHint}
+		items={data.profile.processItems}
 	/>
 	<HomeCtaSection
 		lang={data.lang}
