@@ -78,7 +78,7 @@
 			{#if activeIndex !== -1}
 				<span
 					aria-hidden="true"
-					class="dock-indicator absolute inset-y-0 z-50 w-10 bg-primary/40 mix-blend-difference dark:bg-primary/20"
+					class="dock-indicator absolute inset-y-0 z-50 w-10 bg-foreground/40 mix-blend-difference dark:bg-foreground/20"
 					style="transform: translateX({activeIndex * ITEM_SIZE}px)"
 				></span>
 			{/if}

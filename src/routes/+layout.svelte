@@ -1,6 +1,7 @@
 <script lang="ts">
 	import '../app.css';
 	import { onMount, type Snippet } from 'svelte';
+	import CadCrosshair from '#lib/components/ui/cad-crosshair.svelte';
 	import { createThemeContext } from '#lib/context/theme.svelte.js';
 	import type { LayoutData } from './$types';
 
@@ -25,5 +26,14 @@
 		{@html gaInitScript}
 	{/if}
 </svelte:head>
+
+<div class="viewport-frame" aria-hidden="true">
+	<span class="viewport-frame-corner tl"></span>
+	<span class="viewport-frame-corner tr"></span>
+	<span class="viewport-frame-corner bl"></span>
+	<span class="viewport-frame-corner br"></span>
+</div>
+
+<CadCrosshair />
 
 {@render children()}

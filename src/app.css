@@ -21,41 +21,117 @@
 
 @layer base {
 	:root {
-		--background: 0 0% 100%;
-		--foreground: 240 10% 3.9%;
-		--popover: 0 0% 100%;
-		--popover-foreground: 240 10% 3.9%;
-		--primary: 240 5.9% 10%;
-		--primary-foreground: 0 0% 98%;
-		--muted: 240 4.8% 95.9%;
-		--muted-foreground: 240 3.8% 46.1%;
-		--accent: 240 4.8% 95.9%;
-		--accent-foreground: 240 5.9% 10%;
-		--border: 240 5.9% 90%;
+		/* ASTHA Studio Blueprint Vellum Palette */
+		--background: 206 27% 95%;
+		--foreground: 214 32% 10%;
+		--popover: 206 28% 97%;
+		--popover-foreground: 214 32% 10%;
+		--primary: 224 76% 48%;
+		--primary-foreground: 0 0% 100%;
+		--muted: 210 27% 91%;
+		--muted-foreground: 212 14% 41%;
+		--accent: 210 27% 88%;
+		--accent-foreground: 214 32% 10%;
+		--border: 210 19% 75%;
+		--gutter: 10px;
+		--crosshair-line: rgba(17, 24, 33, 0.16);
 	}
 
 	.dark {
-		--background: 0 0% 7%;
-		--foreground: 0 0% 95%;
-		--popover: 0 0% 9%;
-		--popover-foreground: 0 0% 95%;
-		--primary: 0 0% 95%;
-		--primary-foreground: 0 0% 7%;
-		--muted: 0 0% 12%;
-		--muted-foreground: 0 0% 65%;
-		--accent: 0 0% 12%;
-		--accent-foreground: 0 0% 95%;
-		--border: 0 0% 15%;
+		/* ASTHA Studio Blueprint Graphite Dark Palette */
+		--background: 214 32% 10%;
+		--foreground: 206 27% 95%;
+		--popover: 213 33% 13%;
+		--popover-foreground: 206 27% 95%;
+		--primary: 217 91% 65%;
+		--primary-foreground: 214 32% 10%;
+		--muted: 214 30% 15%;
+		--muted-foreground: 212 18% 64%;
+		--accent: 213 30% 18%;
+		--accent-foreground: 206 27% 95%;
+		--border: 213 24% 24%;
+		--crosshair-line: rgba(238, 242, 245, 0.16);
 	}
 
 	html {
 		scroll-behavior: smooth;
 		font-family: var(--font-sans);
+		background-color: hsl(var(--background));
+		color: hsl(var(--foreground));
 	}
 
 	body {
 		@apply bg-background text-foreground antialiased;
+		background-image: url('/svg/bg.svg');
+		background-repeat: repeat;
+		background-size: 280px 280px;
+		padding: var(--gutter);
 	}
+
+	.dark body {
+		background-image: none;
+	}
+
+	::selection {
+		background-color: hsl(var(--primary));
+		color: hsl(var(--primary-foreground));
+	}
+}
+
+/* ASTHA-style fixed drafting perimeter border around the entire viewport */
+.viewport-frame {
+	position: fixed;
+	inset: var(--gutter);
+	border: 1px solid hsl(var(--border));
+	box-shadow: 0 0 0 24px hsl(var(--background));
+	pointer-events: none;
+	z-index: 60;
+}
+
+.viewport-frame-corner {
+	position: absolute;
+	width: 9px;
+	height: 9px;
+}
+
+.viewport-frame-corner::before,
+.viewport-frame-corner::after {
+	content: '';
+	position: absolute;
+	background-color: hsl(var(--foreground) / 0.55);
+}
+
+.viewport-frame-corner::before {
+	top: 50%;
+	left: 0;
+	right: 0;
+	height: 1px;
+	transform: translateY(-0.5px);
+}
+
+.viewport-frame-corner::after {
+	left: 50%;
+	top: 0;
+	bottom: 0;
+	width: 1px;
+	transform: translateX(-0.5px);
+}
+
+.viewport-frame-corner.tl {
+	top: -5px;
+	left: -5px;
+}
+.viewport-frame-corner.tr {
+	top: -5px;
+	right: -5px;
+}
+.viewport-frame-corner.bl {
+	bottom: -5px;
+	left: -5px;
+}
+.viewport-frame-corner.br {
+	bottom: -5px;
+	right: -5px;
 }
 
 @utility anim {
@@ -68,11 +144,9 @@
 
 @utility dock-shadow {
 	box-shadow:
-		inset 0 0 0.5px 1px hsla(0, 0%, 100%, 0.1),
-		0 0 0 1px hsla(230, 13%, 9%, 0.075),
-		0 0.3px 0.4px hsla(230, 13%, 9%, 0.02),
-		0 0.9px 1.5px hsla(230, 13%, 9%, 0.045),
-		0 3.5px 6px hsla(230, 13%, 9%, 0.09);
+		inset 0 0 0.5px 1px hsla(0, 0%, 100%, 0.12),
+		0 0 0 1px hsl(var(--border)),
+		0 2px 8px hsla(214, 32%, 10%, 0.08);
 }
 
 /* rehype-pretty-code dual-theme (CSS variable approach) */
@@ -85,7 +159,7 @@ code[data-theme*=" "] span {
 	color: var(--shiki-dark);
 }
 
-/* Blog article markdown/HTML content styles (matching previous mdx-components.tsx) */
+/* Blog article markdown/HTML content styles */
 .mdx h1 {
 	@apply mt-6 mb-4 text-2xl font-bold text-foreground;
 }
@@ -102,13 +176,13 @@ code[data-theme*=" "] span {
 	@apply text-muted-foreground mb-4 text-sm md:text-base;
 }
 .mdx a {
-	@apply text-foreground font-medium hover:underline;
+	@apply text-foreground font-medium hover:text-primary hover:underline;
 }
 .mdx a.subheading-anchor {
 	@apply font-bold no-underline hover:underline;
 }
 .mdx blockquote {
-	@apply mb-4 border-s-2 border-zinc-500 bg-linear-to-r from-zinc-500/20 to-transparent px-4 py-2 text-sm text-zinc-600 md:text-base dark:text-zinc-400;
+	@apply mb-4 border-s-2 border-primary/60 bg-linear-to-r from-primary/10 to-transparent px-4 py-2 text-sm text-muted-foreground md:text-base;
 }
 .mdx blockquote > p {
 	@apply mb-0;
@@ -117,10 +191,10 @@ code[data-theme*=" "] span {
 	@apply border-border bg-muted text-foreground border px-1.5 py-0.5 font-mono text-sm;
 }
 .mdx .mdx-pre-frame {
-	@apply mb-4 w-full max-w-lg border-2 border-dashed p-1 sm:p-2;
+	@apply border-border mb-4 w-full max-w-lg border-2 border-dashed p-1 sm:p-2;
 }
 .mdx .mdx-pre-inner {
-	@apply relative min-h-8 w-full overflow-x-auto bg-[#f7f7f7] text-sm dark:bg-[#101010];
+	@apply relative min-h-8 w-full overflow-x-auto bg-[#e6ecf2] text-sm dark:bg-[#0c121a];
 	scrollbar-width: none;
 }
 .mdx .mdx-pre-inner::-webkit-scrollbar {
@@ -137,7 +211,7 @@ code[data-theme*=" "] span {
 }
 .mdx ul li::before {
 	content: "›";
-	@apply text-foreground absolute left-0 top-0 font-semibold;
+	@apply text-primary absolute left-0 top-0 font-semibold;
 }
 .mdx ol {
 	@apply my-4 list-decimal space-y-2 pl-5;
@@ -158,7 +232,7 @@ code[data-theme*=" "] span {
 	@apply text-muted-foreground/60 relative my-6 h-8 text-center font-mono text-sm tracking-normal;
 }
 .mdx .mdx-img-frame {
-	@apply relative mb-4 aspect-video w-full max-w-lg overflow-hidden border-2 border-dashed p-1 sm:p-2;
+	@apply border-border relative mb-4 aspect-video w-full max-w-lg overflow-hidden border-2 border-dashed p-1 sm:p-2;
 }
 .mdx .mdx-img-frame img {
 	@apply h-auto w-full object-cover;

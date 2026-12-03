@@ -20,9 +20,9 @@
 	{/if}
 </svelte:head>
 
-<div class="relative flex min-h-svh flex-col items-center">
+<div class="relative flex min-h-[calc(100svh-var(--gutter)*2)] flex-col items-center">
 	<div
-		class="from-background pointer-events-none fixed top-0 left-0 z-40 h-8 w-full bg-linear-to-b to-transparent"
+		class="from-background pointer-events-none fixed top-[var(--gutter)] right-[var(--gutter)] left-[var(--gutter)] z-40 h-8 bg-linear-to-b to-transparent"
 	></div>
 	<main class="flex h-auto w-full grow flex-col py-16">
 		{@render children()}
