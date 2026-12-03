@@ -35,7 +35,7 @@
 		</div>
 
 		<div class="col-pad">
-			<div class="text-muted-foreground max-w-4xl space-y-4 text-sm leading-relaxed md:text-base">
+			<div class="text-muted-foreground space-y-4 text-sm leading-relaxed md:text-base">
 				{@html profile.longBio}
 			</div>
 		</div>
