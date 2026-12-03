@@ -1,24 +1,52 @@
 <script lang="ts">
+	import { tick } from 'svelte';
 	import { onNavigate } from '$app/navigation';
 	import { smoothScrollTo } from '#lib/utils/scroll-engine.js';
 
-	const STRIPS = [0, 1, 2, 3, 4, 5, 6, 7] as const;
-	const STAGGER_MS = 22;
-	const STRIP_MS = 260;
-	const CLOSE_WAIT_MS = STRIP_MS + (STRIPS.length - 1) * STAGGER_MS;
-	const OPEN_WAIT_MS = STRIP_MS + (STRIPS.length - 1) * STAGGER_MS + 40;
+	const LEAVE_MS = 650;
+	const ENTER_MS = 650;
 
-	type Phase = 'idle' | 'closing' | 'opening';
+	const easePower2In = (t: number) => t * t;
+	const easePower2Out = (t: number) => 1 - (1 - t) * (1 - t);
 
-	let phase = $state<Phase>('idle');
+	let active = $state(false);
+	let overlayEl = $state<HTMLDivElement | null>(null);
 	let token = 0;
 
-	function wait(ms: number): Promise<void> {
-		return new Promise((resolve) => setTimeout(resolve, ms));
+	function setVars(mask: number, line: number) {
+		if (!overlayEl) return;
+		overlayEl.style.setProperty('--mask', `${mask}%`);
+		overlayEl.style.setProperty('--line', `${line}%`);
+		overlayEl.style.setProperty('--comp', `${line / 100}px`);
+	}
+
+	function animate(
+		duration: number,
+		easing: (t: number) => number,
+		onFrame: (eased: number) => void,
+		runToken: number
+	): Promise<boolean> {
+		return new Promise((resolve) => {
+			const start = performance.now();
+			const step = (now: number) => {
+				if (runToken !== token) {
+					resolve(false);
+					return;
+				}
+				const raw = Math.min(1, (now - start) / duration);
+				onFrame(easing(raw));
+				if (raw < 1) {
+					requestAnimationFrame(step);
+				} else {
+					resolve(true);
+				}
+			};
+			requestAnimationFrame(step);
+		});
 	}
 
 	onNavigate((navigation) => {
-		// Skip same-path query updates (e.g. search/tag filter) and external navigations
+		// Skip same-path query updates (e.g. search/tag filters) and external navigations
 		if (!navigation.to || navigation.from?.url.pathname === navigation.to.url.pathname) {
 			return;
 		}
@@ -29,50 +57,71 @@
 		const currentToken = ++token;
 
 		return new Promise<void>((resolve) => {
-			phase = 'closing';
-
 			void (async () => {
-				await wait(CLOSE_WAIT_MS);
+				active = true;
+				await tick();
 				if (currentToken !== token) {
 					resolve();
 					return;
 				}
+				setVars(0, 0);
+
+				// Phase 1 (Leave): 4 hairline borders & mask collapse inward 0% -> 50% (power2.in)
+				const closed = await animate(
+					LEAVE_MS,
+					easePower2In,
+					(e) => setVars(e * 50, e * 50),
+					currentToken
+				);
 
 				resolve();
+				if (!closed) return;
+
 				await navigation.complete;
 				if (currentToken !== token) return;
 
 				smoothScrollTo(0, { immediate: true });
 
-				// Wait two frames so the incoming route paints cleanly before lifting the curtain
+				// Let the incoming route paint behind the closed mask before opening
 				await new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r())));
 				if (currentToken !== token) return;
 
-				phase = 'opening';
-				await wait(OPEN_WAIT_MS);
-				if (currentToken !== token) return;
-				phase = 'idle';
+				// Phase 2 (Enter): mask opens 50% -> 0% while 4 lines cross past center 50% -> 100% (power2.out)
+				const opened = await animate(
+					ENTER_MS,
+					easePower2Out,
+					(e) => setVars(50 * (1 - e), 50 + e * 50),
+					currentToken
+				);
+				if (!opened || currentToken !== token) return;
+
+				active = false;
 			})();
 		});
 	});
 </script>
 
-{#if phase !== 'idle'}
-	<div
-		class="page-curtain"
-		class:is-closing={phase === 'closing'}
-		class:is-opening={phase === 'opening'}
-		aria-hidden="true"
-	>
-		{#each STRIPS as idx (idx)}
-			<span class="curtain-strip" style="--i: {idx}"></span>
-		{/each}
-		<span class="curtain-mark">La.</span>
+{#if active}
+	<div bind:this={overlayEl} class="heron-transition" aria-hidden="true">
+		<!-- 4 viewport-fixed mask panels that clip both content and navbar toward center -->
+		<div class="mask-panel mask-top"></div>
+		<div class="mask-panel mask-bot"></div>
+		<div class="mask-panel mask-left"></div>
+		<div class="mask-panel mask-right"></div>
+
+		<!-- 4 full-span 1px architectural hairline lines that sweep inward, cross at 50%, and reach opposite edges -->
+		<div class="trans-line line-top"></div>
+		<div class="trans-line line-bot"></div>
+		<div class="trans-line line-left"></div>
+		<div class="trans-line line-right"></div>
 	</div>
 {/if}
 
 <style>
-	.page-curtain {
+	.heron-transition {
+		--mask: 0%;
+		--line: 0%;
+		--comp: 0px;
 		position: fixed;
 		top: var(--gutter);
 		bottom: var(--gutter);
@@ -82,107 +131,74 @@
 		margin-inline: auto;
 		z-index: 58;
 		pointer-events: none;
-		display: grid;
-		grid-template-columns: repeat(8, 1fr);
 		overflow: hidden;
 	}
 
-	.curtain-strip {
-		position: relative;
-		height: 100%;
-		background-color: hsl(var(--foreground));
-		box-shadow: inset 1px 0 0 hsl(var(--background) / 0.14);
-		will-change: transform;
-	}
-
-	.page-curtain.is-closing .curtain-strip {
-		transform-origin: left center;
-		transform: scaleX(0);
-		animation: curtain-close 260ms var(--ease-out) forwards;
-		animation-delay: calc(var(--i) * 22ms);
-	}
-
-	.page-curtain.is-opening .curtain-strip {
-		transform-origin: right center;
-		transform: scaleX(1);
-		animation: curtain-open 260ms var(--ease-out) forwards;
-		animation-delay: calc(var(--i) * 22ms);
-	}
-
-	.curtain-mark {
+	.mask-panel {
 		position: absolute;
-		top: 50%;
-		left: 50%;
-		transform: translate(-50%, -50%);
-		width: 44px;
-		height: 44px;
-		display: inline-grid;
-		place-items: center;
 		background-color: hsl(var(--background));
-		color: hsl(var(--foreground));
-		font-size: 18px;
-		font-weight: 800;
-		letter-spacing: -0.04em;
-		line-height: 1;
-		opacity: 0;
-		pointer-events: none;
+		will-change: width, height;
 	}
 
-	.page-curtain.is-closing .curtain-mark {
-		animation: mark-in 180ms var(--ease-out) 160ms forwards;
+	.mask-top {
+		top: 0;
+		left: 0;
+		right: 0;
+		height: calc(var(--mask) + 0.5px);
 	}
 
-	.page-curtain.is-opening .curtain-mark {
-		animation: mark-out 140ms var(--ease-out) forwards;
+	.mask-bot {
+		bottom: 0;
+		left: 0;
+		right: 0;
+		height: calc(var(--mask) + 0.5px);
 	}
 
-	@keyframes curtain-close {
-		from {
-			transform: scaleX(0);
-		}
-		to {
-			transform: scaleX(1.015);
-		}
+	.mask-left {
+		top: 0;
+		bottom: 0;
+		left: 0;
+		width: calc(var(--mask) + 0.5px);
 	}
 
-	@keyframes curtain-open {
-		from {
-			transform: scaleX(1.015);
-		}
-		to {
-			transform: scaleX(0);
-		}
+	.mask-right {
+		top: 0;
+		bottom: 0;
+		right: 0;
+		width: calc(var(--mask) + 0.5px);
 	}
 
-	@keyframes mark-in {
-		from {
-			opacity: 0;
-			transform: translate(-50%, -44%);
-		}
-		to {
-			opacity: 1;
-			transform: translate(-50%, -50%);
-		}
+	.trans-line {
+		position: absolute;
+		z-index: 2;
+		background-color: hsl(var(--border));
 	}
 
-	@keyframes mark-out {
-		from {
-			opacity: 1;
-			transform: translate(-50%, -50%);
-		}
-		to {
-			opacity: 0;
-			transform: translate(-50%, -56%);
-		}
+	.line-top {
+		left: 0;
+		right: 0;
+		height: 1px;
+		top: calc(var(--line) - var(--comp));
 	}
 
-	@media (max-width: 640px) {
-		.page-curtain {
-			grid-template-columns: repeat(4, 1fr);
-		}
+	.line-bot {
+		left: 0;
+		right: 0;
+		height: 1px;
+		bottom: calc(var(--line) - var(--comp));
+	}
 
-		.curtain-strip:nth-child(n + 5) {
-			display: none;
-		}
+	.line-left {
+		top: 0;
+		bottom: 0;
+		width: 1px;
+		left: calc(var(--line) - var(--comp));
+	}
+
+	.line-right {
+		top: 0;
+		bottom: 0;
+		width: 1px;
+		right: calc(var(--line) - var(--comp));
 	}
 </style>
