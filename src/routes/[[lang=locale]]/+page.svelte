@@ -21,10 +21,6 @@
 		dict={data.dict}
 		totalProjects={data.totalProjects}
 	/>
-	<HomeStatementSection
-		phrase1={data.dict.home.statement1}
-		phrase2={data.dict.home.statement2}
-	/>
 	<FeaturedProjects
 		lang={data.lang}
 		projects={data.featuredProjects}
@@ -48,6 +44,10 @@
 		experience={data.profile.experience}
 		latestPosts={data.latestPosts}
 		dict={data.dict}
+	/>
+	<HomeStatementSection
+		phrase1={data.dict.home.statement1}
+		phrase2={data.dict.home.statement2}
 	/>
 	<HomeCtaSection
 		lang={data.lang}
