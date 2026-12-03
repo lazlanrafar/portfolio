@@ -106,23 +106,6 @@
 			aria-label="{brandName} Home"
 		>
 			<span class="brand-mark" aria-hidden="true">La.</span>
-			<span class="brand-word">{brandName}</span>
-			<svg
-				xmlns="http://www.w3.org/2000/svg"
-				viewBox="0 0 24 24"
-				fill="#1db7f9"
-				stroke="hsl(var(--background))"
-				stroke-width="1.5"
-				stroke-linecap="round"
-				stroke-linejoin="round"
-				class="size-4 shrink-0"
-				aria-label="Verified"
-			>
-				<path
-					d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"
-				/>
-				<path d="m9 12 2 2 4-4" />
-			</svg>
 		</a>
 
 		<!-- Desktop ASTHA Grid Cells -->
@@ -331,33 +314,24 @@
 	.brand-cell {
 		display: inline-flex;
 		align-items: center;
-		gap: 9px;
-		padding: 0 16px;
+		width: fit-content;
+		padding: 0 14px;
 		color: hsl(var(--foreground));
 		min-width: 0;
 	}
 
 	.brand-mark {
-		width: 24px;
-		height: 24px;
+		width: 26px;
+		height: 26px;
 		flex-shrink: 0;
 		display: inline-grid;
 		place-items: center;
 		background-color: hsl(var(--foreground));
 		color: hsl(var(--background));
-		font-size: 11px;
+		font-size: 12px;
 		font-weight: 800;
 		letter-spacing: -0.04em;
 		line-height: 1;
-	}
-
-	.brand-word {
-		font-size: 16px;
-		font-weight: 700;
-		letter-spacing: -0.025em;
-		text-transform: uppercase;
-		line-height: 1;
-		white-space: nowrap;
 	}
 
 	.desk-nav {
