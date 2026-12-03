@@ -4,6 +4,7 @@
 	import { afterNavigate } from '$app/navigation';
 	import CadCrosshair from '#lib/components/ui/cad-crosshair.svelte';
 	import PageCurtain from '#lib/components/ui/page-curtain.svelte';
+	import SitePreloader from '#lib/components/ui/site-preloader.svelte';
 	import { createThemeContext } from '#lib/context/theme.svelte.js';
 	import { initScrollEngine, type ScrollEngineHandle } from '#lib/utils/scroll-engine.js';
 	import type { LayoutData } from './$types';
@@ -48,6 +49,7 @@
 </div>
 
 <CadCrosshair />
+<SitePreloader />
 <PageCurtain />
 
 {@render children()}
