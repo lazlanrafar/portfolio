@@ -1,11 +1,10 @@
 <script lang="ts">
 	import PageHead from '#lib/components/layout/page-head.svelte';
-	import SectionWrapper from '#lib/components/ui/section-wrapper.svelte';
-	import CtaSection from '#lib/components/shared/cta-section.svelte';
-	import SkillsSection from '#lib/components/shared/skills-section.svelte';
 	import HeroSection from '#lib/features/home/components/hero-section.svelte';
 	import FeaturedProjects from '#lib/features/home/components/featured-projects.svelte';
+	import HomeSkillsSection from '#lib/features/home/components/home-skills-section.svelte';
 	import ProcessSection from '#lib/features/home/components/process-section.svelte';
+	import HomeCtaSection from '#lib/features/home/components/home-cta-section.svelte';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -13,23 +12,35 @@
 
 <PageHead meta={data.meta} authorName={data.profile.name} jsonLd={data.jsonLd} />
 
-<SectionWrapper
-	id="home"
-	class="flex flex-col items-center gap-y-16 px-4 md:gap-y-20 md:px-8 lg:gap-y-24 lg:px-16"
->
+<div id="home" class="w-full">
 	<HeroSection
-		name={data.profile.name}
-		role={data.profile.role}
-		location={data.profile.location}
-		bio={data.profile.bio}
-		introTemplate={data.dict.home.intro}
+		lang={data.lang}
+		profile={data.profile}
+		dict={data.dict}
+		totalProjects={data.totalProjects}
 	/>
-	<FeaturedProjects lang={data.lang} projects={data.featuredProjects} dict={data.dict} />
-	<SkillsSection title={data.dict.home.skills} categories={data.profile.skillCategories} />
+	<FeaturedProjects
+		lang={data.lang}
+		projects={data.featuredProjects}
+		totalProjects={data.totalProjects}
+		dict={data.dict}
+	/>
+	<HomeSkillsSection
+		title={data.dict.home.skills}
+		toolsTitle={data.dict.about.tools}
+		categories={data.profile.skillCategories}
+		techItems={data.profile.techItems}
+	/>
 	<ProcessSection
 		items={data.profile.processItems}
 		title={data.dict.home.process}
 		intro={data.dict.home.processIntro}
 	/>
-	<CtaSection lang={data.lang} title={data.dict.home.connect} social={data.profile.social} />
-</SectionWrapper>
+	<HomeCtaSection
+		lang={data.lang}
+		title={data.dict.home.connect}
+		tagline={data.dict.footer.tagline}
+		ctaLabel={data.dict.nav.contact}
+		social={data.profile.social}
+	/>
+</div>

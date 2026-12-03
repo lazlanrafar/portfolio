@@ -34,7 +34,7 @@
 
 <SectionWrapper
 	id="projects"
-	class="flex flex-col items-center gap-y-16 px-4 md:gap-y-20 md:px-8 lg:gap-y-24 lg:px-16"
+	class="flex flex-col items-center gap-y-16 px-4 py-14 md:gap-y-20 md:px-8 lg:gap-y-24 lg:px-16"
 >
 	<div class="w-full space-y-8">
 		<div class="w-full space-y-4">

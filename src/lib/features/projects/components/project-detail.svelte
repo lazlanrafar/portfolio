@@ -29,7 +29,7 @@
 	});
 </script>
 
-<article class="relative flex h-auto w-full grow px-4 md:px-8 lg:px-16">
+<article class="relative flex h-auto w-full grow px-4 py-14 md:px-8 lg:px-16">
 	<TableOfContents items={toc} title={dict.toc} />
 
 	<div class="mx-auto w-full max-w-2xl space-y-10 md:space-y-12 lg:space-y-16">

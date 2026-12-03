@@ -6,6 +6,7 @@
 @theme inline {
 	/* Noto Sans JP is loaded only on /ja pages; elsewhere the fallback keeps the stack valid. */
 	--font-sans: "Plus Jakarta Sans", "Noto Sans JP", ui-sans-serif, system-ui, sans-serif;
+	--font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 	--color-background: hsl(var(--background));
 	--color-foreground: hsl(var(--foreground));
 	--color-muted: hsl(var(--muted));
@@ -33,8 +34,11 @@
 		--accent: 210 27% 88%;
 		--accent-foreground: 214 32% 10%;
 		--border: 210 19% 75%;
-		--gutter: 10px;
+		--gutter: 7px;
+		--nav-h: 44px;
 		--crosshair-line: rgba(17, 24, 33, 0.16);
+		--ruler-tick: rgba(90, 104, 120, 0.45);
+		--ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 	}
 
 	.dark {
@@ -51,6 +55,7 @@
 		--accent-foreground: 206 27% 95%;
 		--border: 213 24% 24%;
 		--crosshair-line: rgba(238, 242, 245, 0.16);
+		--ruler-tick: rgba(147, 163, 181, 0.32);
 	}
 
 	html {
@@ -66,6 +71,7 @@
 		background-repeat: repeat;
 		background-size: 280px 280px;
 		padding: var(--gutter);
+		overflow-x: clip;
 	}
 
 	.dark body {
@@ -132,6 +138,153 @@
 .viewport-frame-corner.br {
 	bottom: -5px;
 	right: -5px;
+}
+
+/* ASTHA Architectural Sheet Primitives */
+.sheet-shell {
+	position: relative;
+	width: 100%;
+	min-height: calc(100svh - var(--gutter) * 2);
+	padding-top: var(--nav-h);
+	display: flex;
+	flex-direction: column;
+}
+
+.section-band {
+	position: relative;
+	width: 100%;
+	border-bottom: 1px solid hsl(var(--border));
+}
+
+.section-band:last-child {
+	border-bottom: 0;
+}
+
+/* Ruler Tick Frame (exact ASTHA Studio compact scale) */
+.ruler-ticks-top,
+.ruler-ticks-bottom {
+	position: relative;
+	height: 18px;
+	width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0 6px;
+	pointer-events: none;
+	user-select: none;
+}
+
+.ruler-ticks-top::before,
+.ruler-ticks-bottom::before {
+	content: '';
+	position: absolute;
+	left: 20px;
+	right: 20px;
+	height: 6px;
+	background-image: repeating-linear-gradient(
+		90deg,
+		var(--ruler-tick) 0 1px,
+		transparent 1px 8px
+	);
+}
+
+.ruler-ticks-top::before {
+	top: 5px;
+}
+
+.ruler-ticks-bottom::before {
+	bottom: 5px;
+}
+
+.ruler-rail-left,
+.ruler-rail-right {
+	position: absolute;
+	top: 20px;
+	bottom: 20px;
+	width: 6px;
+	pointer-events: none;
+	background-image: repeating-linear-gradient(
+		180deg,
+		var(--ruler-tick) 0 1px,
+		transparent 1px 8px
+	);
+}
+
+.ruler-rail-left {
+	left: 6px;
+}
+
+.ruler-rail-right {
+	right: 6px;
+}
+
+.crosshair {
+	position: relative;
+	width: 8px;
+	height: 8px;
+}
+
+.crosshair::before,
+.crosshair::after {
+	content: '';
+	position: absolute;
+	background-color: hsl(var(--foreground) / 0.65);
+}
+
+.crosshair::before {
+	top: 50%;
+	left: 0;
+	right: 0;
+	height: 1px;
+	transform: translateY(-0.5px);
+}
+
+.crosshair::after {
+	left: 50%;
+	top: 0;
+	bottom: 0;
+	width: 1px;
+	transform: translateX(-0.5px);
+}
+
+/* ASTHA Hover Vertical Text Roll */
+.roll-label {
+	position: relative;
+	display: inline-flex;
+	flex-direction: column;
+	overflow: hidden;
+	height: 1.2em;
+	line-height: 1.2em;
+}
+
+.roll-label > span {
+	display: block;
+	transition: transform 0.34s var(--ease-out);
+}
+
+a:hover .roll-label > span,
+button:hover .roll-label > span {
+	transform: translateY(-100%);
+}
+
+/* Continuous Marquee Ticker */
+@keyframes astha-ticker {
+	from {
+		transform: translateX(0);
+	}
+	to {
+		transform: translateX(-50%);
+	}
+}
+
+.ticker-track {
+	display: flex;
+	width: max-content;
+	animation: astha-ticker 30s linear infinite;
+}
+
+.ticker-strip:hover .ticker-track {
+	animation-play-state: paused;
 }
 
 @utility anim {

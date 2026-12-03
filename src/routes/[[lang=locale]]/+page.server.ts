@@ -4,7 +4,8 @@ import { buildPageMeta, graph, personLd, websiteLd } from '#lib/utils/seo.js';
 
 export const load: PageServerLoad = async ({ parent }) => {
 	const { lang, profile, dict } = await parent();
-	const featuredProjects = (await getProjects(lang)).filter((p) => p.thumbnail).slice(0, 2);
+	const allProjects = await getProjects(lang);
+	const featuredProjects = allProjects.filter((p) => p.thumbnail).slice(0, 4);
 
 	const meta = buildPageMeta({
 		lang,
@@ -18,6 +19,7 @@ export const load: PageServerLoad = async ({ parent }) => {
 
 	return {
 		featuredProjects,
+		totalProjects: allProjects.length,
 		meta,
 		jsonLd
 	};
