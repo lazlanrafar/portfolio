@@ -1,8 +1,11 @@
 <script lang="ts">
 	import PageHead from '#lib/components/layout/page-head.svelte';
 	import HeroSection from '#lib/features/home/components/hero-section.svelte';
+	import HomeStatementSection from '#lib/features/home/components/home-statement-section.svelte';
 	import FeaturedProjects from '#lib/features/home/components/featured-projects.svelte';
+	import HomeProcessSection from '#lib/features/home/components/home-process-section.svelte';
 	import HomeCapabilitiesSection from '#lib/features/home/components/home-capabilities-section.svelte';
+	import HomeExperienceSection from '#lib/features/home/components/home-experience-section.svelte';
 	import HomeCtaSection from '#lib/features/home/components/home-cta-section.svelte';
 	import type { PageData } from './$types';
 
@@ -18,20 +21,33 @@
 		dict={data.dict}
 		totalProjects={data.totalProjects}
 	/>
+	<HomeStatementSection
+		phrase1={data.dict.home.statement1}
+		phrase2={data.dict.home.statement2}
+	/>
 	<FeaturedProjects
 		lang={data.lang}
 		projects={data.featuredProjects}
 		totalProjects={data.totalProjects}
 		dict={data.dict}
 	/>
+	<HomeProcessSection
+		title={data.dict.home.process}
+		intro={data.dict.home.processIntro}
+		scrollHint={data.dict.home.scrollHint}
+		items={data.profile.processItems}
+	/>
 	<HomeCapabilitiesSection
 		skillsTitle={data.dict.home.skills}
 		toolsTitle={data.dict.about.tools}
 		categories={data.profile.skillCategories}
 		techItems={data.profile.techItems}
-		processTitle={data.dict.home.process}
-		processIntro={data.dict.home.processIntro}
-		processItems={data.profile.processItems}
+	/>
+	<HomeExperienceSection
+		lang={data.lang}
+		experience={data.profile.experience}
+		latestPosts={data.latestPosts}
+		dict={data.dict}
 	/>
 	<HomeCtaSection
 		lang={data.lang}

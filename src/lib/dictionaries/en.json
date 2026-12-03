@@ -18,11 +18,17 @@
   },
   "home": {
     "intro": "I'm a full-stack developer from {location}.",
+    "statement1": "From system architecture",
+    "statement2": "To production scale",
+    "scrollHint": "Scroll or select phase",
     "selectedWork": "Selected Work",
     "allProjects": "All projects",
     "skills": "Skills",
     "process": "My Process",
     "processIntro": "A step-by-step approach to building high-quality web applications. Using the {method} method, each phase is tailored to deliver efficient and scalable results.",
+    "latestWriting": "Engineering Notes",
+    "allPosts": "All articles",
+    "fullResume": "Full profile",
     "connect": "Let's Connect"
   },
   "about": {

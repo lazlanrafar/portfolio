@@ -1,11 +1,13 @@
 import type { PageServerLoad } from './$types';
 import { getProjects } from '#lib/server/kadocms.js';
+import { getAllPosts } from '#lib/server/posts.js';
 import { buildPageMeta, graph, personLd, websiteLd } from '#lib/utils/seo.js';
 
 export const load: PageServerLoad = async ({ parent }) => {
 	const { lang, profile, dict } = await parent();
-	const allProjects = await getProjects(lang);
+	const [allProjects, allPosts] = await Promise.all([getProjects(lang), getAllPosts(lang)]);
 	const featuredProjects = allProjects.filter((p) => p.thumbnail).slice(0, 4);
+	const latestPosts = allPosts.slice(0, 3);
 
 	const meta = buildPageMeta({
 		lang,
@@ -20,6 +22,7 @@ export const load: PageServerLoad = async ({ parent }) => {
 	return {
 		featuredProjects,
 		totalProjects: allProjects.length,
+		latestPosts,
 		meta,
 		jsonLd
 	};

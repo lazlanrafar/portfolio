@@ -18,11 +18,17 @@
   },
   "home": {
     "intro": "Saya developer full-stack dari {location}.",
+    "statement1": "Dari arsitektur sistem",
+    "statement2": "Hingga skala produksi",
+    "scrollHint": "Scroll atau pilih tahap",
     "selectedWork": "Karya Pilihan",
     "allProjects": "Semua proyek",
     "skills": "Keahlian",
     "process": "Proses Kerja",
     "processIntro": "Pendekatan langkah demi langkah untuk membangun aplikasi web berkualitas. Dengan metode {method}, setiap tahap disesuaikan agar hasilnya efisien dan mudah dikembangkan.",
+    "latestWriting": "Catatan Teknis",
+    "allPosts": "Semua tulisan",
+    "fullResume": "Profil lengkap",
     "connect": "Mari Terhubung"
   },
   "about": {

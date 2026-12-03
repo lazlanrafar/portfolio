@@ -1,35 +1,25 @@
 <script lang="ts">
 	import TechIcon from '#lib/components/ui/tech-icon.svelte';
-	import { splitAround } from '#lib/utils/i18n.js';
 
 	let {
 		skillsTitle,
 		toolsTitle,
 		categories,
-		techItems,
-		processTitle,
-		processIntro,
-		processItems
+		techItems
 	}: {
 		skillsTitle: string;
 		toolsTitle: string;
 		categories: { name: string; skills: string[] }[];
 		techItems: { id: string; name: string }[];
-		processTitle: string;
-		processIntro: string;
-		processItems: { name: string; description: string }[];
 	} = $props();
-
-	let activeStep = $state(0);
-	const [before, after] = $derived(splitAround(processIntro, 'method'));
 </script>
 
-<section class="section-band cap-band" aria-label="{skillsTitle} & {processTitle}">
+<section class="section-band cap-band" aria-label="{skillsTitle} & {toolsTitle}">
 	<div class="cap-grid">
-		<!-- Left Column: [02] Skills & Tools -->
+		<!-- Left Column: [03] Categorized Engineering Skills -->
 		<div class="cap-col cap-col--left">
 			<div class="cap-head">
-				<span class="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">[02]</span>
+				<span class="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">[03]</span>
 				<h2 class="cap-h2">{skillsTitle}</h2>
 			</div>
 
@@ -48,69 +38,26 @@
 					</div>
 				{/each}
 			</div>
-
-			{#if techItems.length > 0}
-				<div class="tools-box">
-					<span class="block font-mono text-[10px] uppercase tracking-widest text-muted-foreground mb-3">
-						{toolsTitle} · {techItems.length}
-					</span>
-					<div class="flex flex-wrap gap-1.5">
-						{#each techItems as item (item.id)}
-							<span class="border-border bg-background text-muted-foreground flex h-6.5 items-center gap-1.5 border px-2 text-[11px] font-medium">
-								<TechIcon id={item.id} />
-								{item.name}
-							</span>
-						{/each}
-					</div>
-				</div>
-			{/if}
 		</div>
 
-		<!-- Right Column: [03] Interactive 4D Process Accordion -->
+		<!-- Right Column: Production Tech Stack Inventory -->
 		<div class="cap-col cap-col--right">
 			<div class="cap-head">
-				<span class="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">[03]</span>
-				<h2 class="cap-h2">{processTitle}</h2>
+				<span class="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+					STACK · {techItems.length}
+				</span>
+				<h2 class="cap-h2">{toolsTitle}</h2>
 			</div>
 
-			<div class="process-intro">
-				<p class="text-muted-foreground text-xs md:text-sm leading-relaxed">
-					{before}<span class="text-foreground font-semibold">4D</span>{after}
-				</p>
-			</div>
-
-			<div class="process-list">
-				{#each processItems as step, idx (step.name)}
-					{@const open = activeStep === idx}
-					<div class="process-row" class:is-open={open}>
-						<button
-							type="button"
-							aria-expanded={open}
-							onclick={() => (activeStep = idx)}
-							class="process-trigger"
-						>
-							<div class="flex items-center gap-3">
-								<span class="process-num font-mono text-[11px]" class:is-active={open}>
-									0{idx + 1}
-								</span>
-								<span class="text-foreground text-sm font-semibold uppercase tracking-wide">
-									{step.name}
-								</span>
-							</div>
-							<span class="font-mono text-xs text-muted-foreground">
-								{open ? '−' : '+'}
-							</span>
-						</button>
-
-						{#if open}
-							<div class="process-body">
-								<p class="text-muted-foreground text-sm leading-relaxed">
-									{step.description}
-								</p>
-							</div>
-						{/if}
-					</div>
-				{/each}
+			<div class="tools-box">
+				<div class="flex flex-wrap gap-2">
+					{#each techItems as item (item.id)}
+						<span class="border-border bg-background text-muted-foreground flex h-8 items-center gap-2 border px-3 text-xs font-medium transition-colors hover:border-foreground hover:text-foreground">
+							<TechIcon id={item.id} />
+							{item.name}
+						</span>
+					{/each}
+				</div>
 			</div>
 		</div>
 	</div>
@@ -158,63 +105,16 @@
 		align-items: baseline;
 	}
 
-	.tools-box {
-		padding: 18px 24px 22px;
-		background-color: hsl(var(--muted) / 0.35);
-		flex: 1;
-	}
-
-	.process-intro {
-		padding: 16px 24px;
-		border-bottom: 1px solid hsl(var(--border));
-	}
-
-	.process-list {
-		display: flex;
-		flex-direction: column;
-		flex: 1;
-	}
-
-	.process-row {
-		border-bottom: 1px solid hsl(var(--border));
-		transition: background-color 0.2s var(--ease-out);
-	}
-
-	.process-row:last-child {
+	.skill-row:last-child {
 		border-bottom: 0;
 	}
 
-	.process-row.is-open {
-		background-color: hsl(var(--muted) / 0.45);
-	}
-
-	.process-trigger {
-		width: 100%;
-		padding: 16px 24px;
+	.tools-box {
+		padding: 22px 24px;
+		background-color: hsl(var(--muted) / 0.28);
+		flex: 1;
 		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		cursor: pointer;
-		text-align: left;
-	}
-
-	.process-num {
-		width: 24px;
-		height: 24px;
-		border: 1px solid hsl(var(--border));
-		display: inline-grid;
-		place-items: center;
-		color: hsl(var(--muted-foreground));
-	}
-
-	.process-num.is-active {
-		background-color: hsl(var(--foreground));
-		border-color: hsl(var(--foreground));
-		color: hsl(var(--background));
-	}
-
-	.process-body {
-		padding: 0 24px 18px 60px;
+		align-items: flex-start;
 	}
 
 	@media (max-width: 960px) {

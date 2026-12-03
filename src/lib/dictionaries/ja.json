@@ -18,11 +18,17 @@
   },
   "home": {
     "intro": "{location}を拠点とするフルスタック開発者です。",
+    "statement1": "システム設計から",
+    "statement2": "本番運用のスケールまで",
+    "scrollHint": "スクロールまたは選択",
     "selectedWork": "主な実績",
     "allProjects": "すべてのプロジェクト",
     "skills": "スキル",
     "process": "開発プロセス",
     "processIntro": "高品質な Web アプリケーションを段階的に構築するアプローチです。{method} メソッドにより、各フェーズを最適化し、効率的で拡張性の高い成果をお届けします。",
+    "latestWriting": "技術ノート",
+    "allPosts": "すべての記事",
+    "fullResume": "プロフィール詳細",
     "connect": "つながりましょう"
   },
   "about": {
