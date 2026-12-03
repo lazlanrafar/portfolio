@@ -100,17 +100,7 @@
 			class="brand-cell"
 			aria-label="{brandName} Home"
 		>
-			<svg
-				class="brand-mark"
-				viewBox="0 0 28 28"
-				fill="none"
-				stroke="currentColor"
-				stroke-width="1.8"
-				aria-hidden="true"
-			>
-				<rect x="2" y="2" width="24" height="24" />
-				<path d="M9 19V9h5.5a3.5 3.5 0 0 1 0 7H9m5 0 4.5 3" />
-			</svg>
+			<span class="brand-mark" aria-hidden="true">La.</span>
 			<span class="brand-word">{brandName}</span>
 			<svg
 				xmlns="http://www.w3.org/2000/svg"
@@ -343,9 +333,17 @@
 	}
 
 	.brand-mark {
-		width: 22px;
-		height: 22px;
+		width: 24px;
+		height: 24px;
 		flex-shrink: 0;
+		display: inline-grid;
+		place-items: center;
+		background-color: hsl(var(--foreground));
+		color: hsl(var(--background));
+		font-size: 11px;
+		font-weight: 800;
+		letter-spacing: -0.04em;
+		line-height: 1;
 	}
 
 	.brand-word {
