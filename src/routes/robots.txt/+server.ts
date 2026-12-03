@@ -2,7 +2,7 @@ import type { RequestHandler } from './$types';
 import { SITE_CONFIG } from '#lib/constants/site-config.js';
 
 export const GET: RequestHandler = () => {
-	const body = [`User-Agent: *`, `Allow: /`, ``, `Sitemap: ${SITE_CONFIG.url}/sitemap.xml`, ``].join(
+	const body = [`User-agent: *`, `Allow: /`, ``, `Sitemap: ${SITE_CONFIG.url}/sitemap.xml`, ``].join(
 		'\n'
 	);
 

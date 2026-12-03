@@ -35,7 +35,12 @@ interface PageMetadataInput {
 	path: string;
 	image?: string;
 	absoluteTitle?: boolean;
-	article?: { publishedTime: string; authors: string[] };
+	article?: {
+		publishedTime: string;
+		modifiedTime?: string;
+		authors: string[];
+		tags?: string[];
+	};
 }
 
 export function buildPageMeta({
@@ -48,6 +53,7 @@ export function buildPageMeta({
 	article
 }: PageMetadataInput): PageMeta {
 	const fullTitle = absoluteTitle ? title : `${title} | ${SITE_CONFIG.name}`;
+	const isDefaultImage = !image;
 	const resolvedImage = image
 		? image.startsWith('http')
 			? image
@@ -63,6 +69,8 @@ export function buildPageMeta({
 		ogAlternateLocales: LOCALES.filter((l) => l !== lang).map((l) => OG_LOCALE[l]),
 		ogType: article ? 'article' : 'website',
 		image: resolvedImage,
+		imageAlt: fullTitle,
+		...(isDefaultImage && { imageWidth: 4800, imageHeight: 2520 }),
 		article
 	};
 }

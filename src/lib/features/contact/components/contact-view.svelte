@@ -181,7 +181,8 @@
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		gap: 16px;
+		flex-wrap: wrap;
+		gap: 8px 16px;
 		transition:
 			background-color 0.2s var(--ease-out),
 			padding-left 0.2s var(--ease-out);
@@ -205,6 +206,10 @@
 
 		.channel-row {
 			padding: 16px 20px;
+		}
+
+		.channel-row:hover {
+			padding-left: 20px;
 		}
 	}
 </style>

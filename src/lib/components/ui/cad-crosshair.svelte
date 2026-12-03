@@ -50,7 +50,13 @@
 <style>
 	.cad-crosshair-layer {
 		position: fixed;
-		inset: 0;
+		top: var(--gutter);
+		bottom: var(--gutter);
+		left: var(--gutter);
+		right: var(--gutter);
+		max-width: var(--shell-max);
+		margin-inline: auto;
+		clip-path: inset(0);
 		pointer-events: none;
 		z-index: 45;
 		opacity: 0;

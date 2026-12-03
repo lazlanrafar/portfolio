@@ -291,6 +291,8 @@
 		top: var(--gutter);
 		left: var(--gutter);
 		right: var(--gutter);
+		max-width: var(--shell-max);
+		margin-inline: auto;
 		z-index: 55;
 		background-color: hsl(var(--background) / 0.94);
 		backdrop-filter: blur(8px);
@@ -574,6 +576,14 @@
 
 		.mob-lang-btn:last-child {
 			border-right: 0;
+		}
+	}
+
+	@media (max-width: 640px) {
+		.mob-drawer {
+			left: -1px;
+			right: -1px;
+			width: auto;
 		}
 	}
 </style>

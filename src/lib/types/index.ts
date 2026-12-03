@@ -133,8 +133,13 @@ export interface PageMeta {
 	ogAlternateLocales: string[];
 	ogType: 'website' | 'article';
 	image: string;
+	imageAlt?: string;
+	imageWidth?: number;
+	imageHeight?: number;
 	article?: {
 		publishedTime: string;
+		modifiedTime?: string;
 		authors: string[];
+		tags?: string[];
 	};
 }

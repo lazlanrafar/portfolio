@@ -23,10 +23,13 @@ function urlNode(
 	priority: number
 ): string {
 	const loc = pageUrl(DEFAULT_LOCALE, path);
-	const links = LOCALES.map(
-		(lang) =>
-			`    <xhtml:link rel="alternate" hreflang="${lang}" href="${escapeXml(absoluteUrl(localePath(lang, path)))}" />`
-	).join('\n');
+	const links = [
+		...LOCALES.map(
+			(lang) =>
+				`    <xhtml:link rel="alternate" hreflang="${lang}" href="${escapeXml(absoluteUrl(localePath(lang, path)))}" />`
+		),
+		`    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(loc)}" />`
+	].join('\n');
 
 	return [
 		'  <url>',

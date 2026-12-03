@@ -304,6 +304,12 @@
 			border-bottom: 1px solid hsl(var(--border));
 		}
 
+		.detail-rail-sticky {
+			position: static;
+			max-height: none;
+			overflow-y: visible;
+		}
+
 		.detail-body {
 			padding: 24px 20px 44px;
 		}

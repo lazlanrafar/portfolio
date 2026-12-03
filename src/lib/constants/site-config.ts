@@ -16,6 +16,7 @@ export const SITE_CONFIG = {
 		'web development',
 		'Bali',
 		'Indonesia',
+		'Next.js',
 		'SvelteKit',
 		'TypeScript'
 	]

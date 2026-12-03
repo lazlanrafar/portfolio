@@ -28,12 +28,13 @@ export const handle: Handle = async ({ event, resolve }) => {
 		redirect(308, `${target}${search}`);
 	}
 
-	// Legacy microCMS project IDs redirect to KadoCMS slugs
-	if (pathname.startsWith('/projects/')) {
-		const seg = pathname.slice('/projects/'.length);
+	// Legacy microCMS project IDs redirect to KadoCMS slugs (including localized URLs)
+	const { lang: routeLang, path: routePath } = splitLocale(pathname);
+	if (routePath.startsWith('/projects/')) {
+		const seg = routePath.slice('/projects/'.length);
 		const slug = LEGACY_MAP[seg];
 		if (slug) {
-			redirect(308, `/projects/${slug}${search}`);
+			redirect(308, `${localePath(routeLang, `/projects/${slug}`)}${search}`);
 		}
 	}
 
@@ -48,10 +49,12 @@ export const handle: Handle = async ({ event, resolve }) => {
 		}
 	}
 
-	const { lang } = splitLocale(pathname);
-	event.locals.lang = lang;
+	event.locals.lang = routeLang;
 
-	return resolve(event, {
-		transformPageChunk: ({ html }) => html.replace('%lang%', lang)
+	const response = await resolve(event, {
+		transformPageChunk: ({ html }) => html.replace('%lang%', routeLang)
 	});
+	response.headers.set('X-Content-Type-Options', 'nosniff');
+	response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+	return response;
 };

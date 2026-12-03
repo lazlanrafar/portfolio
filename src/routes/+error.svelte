@@ -4,6 +4,7 @@
 
 <svelte:head>
 	<title>{page.status} | Azlan Rafar</title>
+	<meta name="robots" content="noindex, follow" />
 </svelte:head>
 
 <div class="flex min-h-svh flex-col items-center justify-center gap-y-4 px-4 text-center">

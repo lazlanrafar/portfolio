@@ -295,4 +295,23 @@
 			padding: 20px;
 		}
 	}
+
+	@media (max-width: 480px) {
+		.metric-cell {
+			padding: 14px 16px;
+		}
+
+		.dossier-links {
+			grid-template-columns: 1fr;
+		}
+
+		.dossier-link {
+			border-right: 0;
+			border-bottom: 1px solid hsl(var(--border));
+		}
+
+		.dossier-link:last-child {
+			border-bottom: 0;
+		}
+	}
 </style>

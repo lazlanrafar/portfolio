@@ -33,6 +33,7 @@
 	{#each Object.entries(meta.alternates) as [hreflang, href] (hreflang)}
 		<link rel="alternate" {hreflang} {href} />
 	{/each}
+	<link rel="alternate" type="text/markdown" href={`${SITE_CONFIG.url}/llms.txt`} title="LLMs.txt" />
 
 	<meta property="og:type" content={meta.ogType} />
 	<meta property="og:site_name" content={SITE_CONFIG.name} />
@@ -44,11 +45,22 @@
 		<meta property="og:locale:alternate" content={altLocale} />
 	{/each}
 	<meta property="og:image" content={meta.image} />
+	<meta property="og:image:alt" content={meta.imageAlt ?? meta.title} />
+	{#if meta.imageWidth && meta.imageHeight}
+		<meta property="og:image:width" content={String(meta.imageWidth)} />
+		<meta property="og:image:height" content={String(meta.imageHeight)} />
+	{/if}
 
 	{#if meta.article}
 		<meta property="article:published_time" content={meta.article.publishedTime} />
+		{#if meta.article.modifiedTime}
+			<meta property="article:modified_time" content={meta.article.modifiedTime} />
+		{/if}
 		{#each meta.article.authors as author (author)}
 			<meta property="article:author" content={author} />
+		{/each}
+		{#each meta.article.tags ?? [] as tag (tag)}
+			<meta property="article:tag" content={tag} />
 		{/each}
 	{/if}
 
@@ -56,6 +68,7 @@
 	<meta name="twitter:title" content={meta.title} />
 	<meta name="twitter:description" content={meta.description} />
 	<meta name="twitter:image" content={meta.image} />
+	<meta name="twitter:image:alt" content={meta.imageAlt ?? meta.title} />
 
 	{#if jsonLdScript}
 		{@html jsonLdScript}
