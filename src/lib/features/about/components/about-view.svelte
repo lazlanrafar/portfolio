@@ -4,7 +4,6 @@
 	import BookmarkList from '#lib/features/about/components/bookmark-list.svelte';
 	import WorkCard from '#lib/features/about/components/work-card.svelte';
 	import HomeCtaSection from '#lib/features/home/components/home-cta-section.svelte';
-	import { SITE_CONFIG } from '#lib/constants/site-config.js';
 	import type { Dictionary, Locale, Profile } from '#lib/types/index.js';
 
 	let {
@@ -25,37 +24,19 @@
 <div id="about" class="w-full">
 	<!-- Band 1: Editorial Page Header + Long Bio -->
 	<section class="section-band">
-		<div class="split-2">
-			<div class="col-pad col-border-r flex flex-col justify-between gap-6">
-				<div class="space-y-2">
-					<span class="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-						[01 · {dict.about.title}]
-					</span>
-					<h1 class="page-h1">{dict.about.title}</h1>
-					<p class="text-muted-foreground font-mono text-xs uppercase tracking-wider">
-						{profile.role} · {profile.location}
-					</p>
-				</div>
+		<div class="col-pad border-border space-y-2 border-b">
+			<span class="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+				[01 · {dict.about.title}]
+			</span>
+			<h1 class="page-h1">{dict.about.title}</h1>
+			<p class="text-muted-foreground font-mono text-xs uppercase tracking-wider">
+				{profile.role} · {profile.location}
+			</p>
+		</div>
 
-				<div class="border-border bg-muted/35 flex items-center gap-3 border p-3 w-fit">
-					<img
-						src={SITE_CONFIG.avatarUrl}
-						alt={profile.name}
-						width="44"
-						height="44"
-						class="border-border size-11 border object-cover"
-					/>
-					<div>
-						<p class="text-foreground text-sm font-semibold">{profile.name}</p>
-						<p class="text-muted-foreground font-mono text-[10px] uppercase">{profile.email}</p>
-					</div>
-				</div>
-			</div>
-
-			<div class="col-pad">
-				<div class="text-muted-foreground space-y-4 text-sm leading-relaxed md:text-base">
-					{@html profile.longBio}
-				</div>
+		<div class="col-pad">
+			<div class="text-muted-foreground max-w-4xl space-y-4 text-sm leading-relaxed md:text-base">
+				{@html profile.longBio}
 			</div>
 		</div>
 	</section>
