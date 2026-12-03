@@ -18,8 +18,12 @@
   },
   "home": {
     "intro": "{location}を拠点とするフルスタック開発者です。",
-    "statement1": "システム設計から",
-    "statement2": "本番運用のスケールまで",
+    "statements": [
+      "システム設計から",
+      "洗練されたUIを通して",
+      "Webとモバイルを横断し",
+      "本番運用のスケールまで"
+    ],
     "scrollHint": "スクロールして続ける",
     "selectedWork": "主な実績",
     "allProjects": "すべてのプロジェクト",

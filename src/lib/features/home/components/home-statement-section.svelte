@@ -1,18 +1,14 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 
-	let {
-		phrase1,
-		phrase2
-	}: {
-		phrase1: string;
-		phrase2: string;
-	} = $props();
+	let { phrases }: { phrases: string[] } = $props();
 
 	let trackEl = $state<HTMLElement | null>(null);
 	let progress = $state(0);
 
-	const phase = $derived(progress >= 0.48 ? 2 : 1);
+	const activeIndex = $derived(
+		phrases.length > 0 ? Math.min(phrases.length - 1, Math.floor(progress * phrases.length)) : 0
+	);
 
 	onMount(() => {
 		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -48,7 +44,7 @@
 <section
 	bind:this={trackEl}
 	class="section-band statement-track"
-	aria-label="{phrase1} {phrase2}"
+	aria-label={phrases.join(' ')}
 >
 	<div class="statement-sticky">
 		<span class="ruler-rail ruler-left" aria-hidden="true"></span>
@@ -56,26 +52,22 @@
 
 		<div class="statement-inner">
 			<div class="phrase-stage">
-				<p
-					class="statement-text"
-					class:is-active={phase === 1}
-					class:is-passed={phase === 2}
-				>
-					{phrase1}
-				</p>
-				<p
-					class="statement-text"
-					class:is-active={phase === 2}
-					class:is-upcoming={phase === 1}
-				>
-					{phrase2}
-				</p>
+				{#each phrases as phrase, idx (phrase)}
+					<p
+						class="statement-text"
+						class:is-active={idx === activeIndex}
+						class:is-passed={idx < activeIndex}
+						class:is-upcoming={idx > activeIndex}
+					>
+						{phrase}
+					</p>
+				{/each}
 			</div>
 
 			<div class="statement-hud font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-				<span>0{phase} / 02</span>
+				<span>0{activeIndex + 1} / 0{phrases.length}</span>
 				<span class="hud-bar" aria-hidden="true">
-					<span class="hud-bar-fill" style="transform: scaleX({Math.max(0.08, progress)})"></span>
+					<span class="hud-bar-fill" style="transform: scaleX({Math.max(0.06, progress)})"></span>
 				</span>
 			</div>
 		</div>
@@ -85,7 +77,7 @@
 <style>
 	.statement-track {
 		position: relative;
-		height: 185svh;
+		height: 280svh;
 		background-color: hsl(var(--background));
 	}
 
@@ -148,8 +140,8 @@
 		line-height: 1.04;
 		color: hsl(var(--foreground));
 		transition:
-			opacity 0.5s var(--ease-out),
-			transform 0.55s var(--ease-out);
+			opacity 0.45s var(--ease-out),
+			transform 0.5s var(--ease-out);
 		will-change: opacity, transform;
 	}
 
@@ -181,7 +173,7 @@
 	}
 
 	.hud-bar {
-		width: 64px;
+		width: 88px;
 		height: 1px;
 		background-color: hsl(var(--border));
 		overflow: hidden;
@@ -204,7 +196,7 @@
 		.statement-sticky {
 			position: static;
 			height: auto;
-			padding: 64px 0;
+			padding: 56px 0;
 		}
 
 		.statement-inner {
@@ -214,7 +206,7 @@
 		.phrase-stage {
 			display: flex;
 			flex-direction: column;
-			gap: 8px;
+			gap: 10px;
 			min-height: 0;
 		}
 
@@ -226,7 +218,7 @@
 			pointer-events: auto;
 		}
 
-		.statement-text:last-child {
+		.statement-text:nth-child(even) {
 			color: hsl(var(--muted-foreground));
 		}
 
@@ -243,7 +235,7 @@
 		.statement-sticky {
 			position: static;
 			height: auto;
-			padding: 72px 0;
+			padding: 64px 0;
 		}
 
 		.phrase-stage {

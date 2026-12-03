@@ -18,8 +18,12 @@
   },
   "home": {
     "intro": "Saya developer full-stack dari {location}.",
-    "statement1": "Dari arsitektur sistem",
-    "statement2": "Hingga skala produksi",
+    "statements": [
+      "Dari arsitektur sistem",
+      "Lewat antarmuka rapi",
+      "Lintas web & mobile",
+      "Hingga skala produksi"
+    ],
     "scrollHint": "Scroll untuk lanjut",
     "selectedWork": "Karya Pilihan",
     "allProjects": "Semua proyek",

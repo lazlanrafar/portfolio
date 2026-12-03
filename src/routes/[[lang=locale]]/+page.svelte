@@ -39,10 +39,7 @@
 		latestPosts={data.latestPosts}
 		dict={data.dict}
 	/>
-	<HomeStatementSection
-		phrase1={data.dict.home.statement1}
-		phrase2={data.dict.home.statement2}
-	/>
+	<HomeStatementSection phrases={data.dict.home.statements} />
 	<HomeProcessSection
 		title={data.dict.home.process}
 		intro={data.dict.home.processIntro}

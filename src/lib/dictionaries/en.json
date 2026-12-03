@@ -18,8 +18,12 @@
   },
   "home": {
     "intro": "I'm a full-stack developer from {location}.",
-    "statement1": "From system architecture",
-    "statement2": "To production scale",
+    "statements": [
+      "From system architecture",
+      "Through clean interfaces",
+      "Across web & mobile",
+      "To production scale"
+    ],
     "scrollHint": "Scroll to continue",
     "selectedWork": "Selected Work",
     "allProjects": "All projects",
