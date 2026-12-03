@@ -36,31 +36,11 @@
 
 	let langOpen = $state(false);
 	let mobileOpen = $state(false);
-	let hidden = $state(false);
 
 	$effect(() => {
 		void currentPath;
-		hidden = false;
 		langOpen = false;
 		mobileOpen = false;
-	});
-
-	$effect(() => {
-		let lastY = window.scrollY;
-		const onScroll = () => {
-			const y = window.scrollY;
-			const delta = y - lastY;
-			if (langOpen || mobileOpen || y < 64) {
-				hidden = false;
-			} else if (delta > 6 && y > 96) {
-				hidden = true;
-			} else if (delta < -6) {
-				hidden = false;
-			}
-			lastY = y;
-		};
-		window.addEventListener('scroll', onScroll, { passive: true });
-		return () => window.removeEventListener('scroll', onScroll);
 	});
 
 	function rememberLocale(nextLang: Locale) {
@@ -92,7 +72,7 @@
 
 <svelte:window onclick={handleWindowClick} onkeydown={handleKeydown} />
 
-<header class="site-header" class:is-hidden={hidden}>
+<header class="site-header">
 	<div class="header-bar">
 		<!-- Left Brand Cell -->
 		<a
@@ -304,17 +284,10 @@
 		left: var(--gutter);
 		right: var(--gutter);
 		z-index: 55;
-		background-color: hsl(var(--background) / 0.92);
+		background-color: hsl(var(--background) / 0.94);
 		backdrop-filter: blur(8px);
 		-webkit-backdrop-filter: blur(8px);
 		border-bottom: 1px solid hsl(var(--border));
-		transition: transform 0.36s var(--ease-out);
-		will-change: transform;
-	}
-
-	.site-header.is-hidden {
-		transform: translateY(calc(-100% - 2px));
-		pointer-events: none;
 	}
 
 	.header-bar {

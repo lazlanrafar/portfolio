@@ -105,7 +105,7 @@
 	<div class="detail-grid">
 		<!-- Left Sticky Author + Metadata + TOC Rail -->
 		<aside class="detail-rail">
-			<div class="sticky top-16 divide-y divide-border">
+			<div class="detail-rail-sticky divide-y divide-border">
 				<div class="p-5 flex items-center gap-3">
 					<div class="relative shrink-0">
 						<img
@@ -245,6 +245,13 @@
 	.detail-rail {
 		border-right: 1px solid hsl(var(--border));
 		background-color: hsl(var(--muted) / 0.25);
+	}
+
+	.detail-rail-sticky {
+		position: sticky;
+		top: calc(var(--gutter) + var(--nav-h));
+		max-height: calc(100svh - var(--gutter) * 2 - var(--nav-h));
+		overflow-y: auto;
 	}
 
 	.detail-body {
