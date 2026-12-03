@@ -155,7 +155,7 @@
 						<feTurbulence
 							type="fractalNoise"
 							baseFrequency="0.022"
-							numOctaves="4"
+							numOctaves="3"
 							seed="9"
 							result="noise"
 						/>

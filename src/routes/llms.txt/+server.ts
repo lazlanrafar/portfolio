@@ -25,7 +25,7 @@ function summary(html: string, max = 200): string {
 export const GET: RequestHandler = async () => {
 	const [profile, projects, posts] = await Promise.all([
 		getProfile('en'),
-		getProjects('en'),
+		getProjects('en', 100, { withBlur: false }),
 		getAllPosts('en')
 	]);
 

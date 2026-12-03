@@ -27,7 +27,10 @@
 	<img
 		{src}
 		{alt}
+		width="640"
+		height="360"
 		loading={priority ? 'eager' : 'lazy'}
+		decoding={priority ? 'sync' : 'async'}
 		fetchpriority={priority ? 'high' : 'auto'}
 		onload={() => (loaded = true)}
 		class={cn('h-full w-full object-cover', className)}

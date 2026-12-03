@@ -111,7 +111,7 @@ export function richTextToMarkdown(doc?: RichNode | null): string {
 }
 
 async function toPost(e: PostEntry, renderBody: boolean): Promise<Post> {
-	const content = richTextToMarkdown(e.body);
+	const content = renderBody ? richTextToMarkdown(e.body) : '';
 	const [imageBlur, rendered] = await Promise.all([
 		e.cover ? blurFor(e.cover) : Promise.resolve(undefined),
 		renderBody ? renderMarkdownPost(content) : Promise.resolve({ html: '', toc: [] })
@@ -124,7 +124,7 @@ async function toPost(e: PostEntry, renderBody: boolean): Promise<Post> {
 		date: e.date,
 		tags: e.tags ?? [],
 		published: true,
-		image: e.cover ? mediaUrl(e.cover) : '',
+		image: e.cover ? mediaUrl(e.cover, renderBody ? 1280 : 640) : '',
 		imageBlur,
 		toc: rendered.toc,
 		content,

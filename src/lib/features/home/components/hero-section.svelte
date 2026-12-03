@@ -78,10 +78,11 @@
 			<div class="dossier-profile">
 				<div class="relative shrink-0">
 					<img
-						src={SITE_CONFIG.avatarUrl}
+						src={`${SITE_CONFIG.avatarUrl}?size=128`}
 						alt={profile.name}
 						width="52"
 						height="52"
+						decoding="async"
 						class="border-border size-13 border object-cover"
 					/>
 					<Icon

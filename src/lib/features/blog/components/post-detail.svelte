@@ -109,10 +109,11 @@
 				<div class="p-5 flex items-center gap-3">
 					<div class="relative shrink-0">
 						<img
-							src={SITE_CONFIG.avatarUrl}
+							src={`${SITE_CONFIG.avatarUrl}?size=128`}
 							alt={author.name}
 							width="40"
 							height="40"
+							decoding="async"
 							class="border-border size-10 border object-cover"
 						/>
 						<Icon

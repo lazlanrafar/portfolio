@@ -47,8 +47,8 @@
 
 		let cancelled = false;
 
-		const countDuration = seen ? 420 : 760;
-		const revealDuration = seen ? 520 : 600;
+		const countDuration = seen ? 280 : 520;
+		const revealDuration = seen ? 380 : 460;
 
 		void (async () => {
 			await animate(countDuration, easeInOut, (e) => {

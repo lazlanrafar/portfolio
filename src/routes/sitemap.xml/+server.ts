@@ -44,7 +44,7 @@ function urlNode(
 
 export const GET: RequestHandler = async () => {
 	const [projects, posts, profile] = await Promise.all([
-		getProjects(DEFAULT_LOCALE),
+		getProjects(DEFAULT_LOCALE, 100, { withBlur: false }),
 		getAllPosts(DEFAULT_LOCALE),
 		getProfile(DEFAULT_LOCALE)
 	]);

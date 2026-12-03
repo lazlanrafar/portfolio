@@ -129,7 +129,7 @@ export async function blurFor(id: string): Promise<string | undefined> {
 	const url = `${baseUrl}/media/${encodeURIComponent(id)}?w=64&format=webp&q=40`;
 	return cached<string | undefined>(`blur:${url}`, BLUR_TTL_MS, async () => {
 		try {
-			const res = await fetch(url);
+			const res = await fetch(url, { signal: AbortSignal.timeout(1500) });
 			if (!res.ok) return undefined;
 			const bytes = new Uint8Array(await res.arrayBuffer());
 			let binary = '';
@@ -141,13 +141,13 @@ export async function blurFor(id: string): Promise<string | undefined> {
 	});
 }
 
-async function withBlur(p: Project, thumbnailId?: string | null): Promise<Project> {
+export async function withProjectBlur(p: Project, thumbnailId?: string | null): Promise<Project> {
 	if (!p.thumbnail || !thumbnailId) return p;
 	const blurDataURL = await blurFor(thumbnailId);
 	return blurDataURL ? { ...p, thumbnail: { ...p.thumbnail, blurDataURL } } : p;
 }
 
-function toProject(e: Entry): Project {
+function toProject(e: Entry, thumbnailWidth = 1280): Project {
 	const links: ProjectLink[] = (e.links ?? [])
 		.filter((l): l is ProjectLink => !!l.label && !!l.url)
 		.map(({ label, url }) => ({ label, url }));
@@ -162,7 +162,7 @@ function toProject(e: Entry): Project {
 		id: e.slug,
 		title: e.title,
 		description: renderRichText(e.description),
-		thumbnail: image(e.thumbnail),
+		thumbnail: image(e.thumbnail, thumbnailWidth),
 		gallery: (e.gallery ?? [])
 			.filter((g) => !!g.image)
 			.map((g) => ({
@@ -185,7 +185,12 @@ function toProject(e: Entry): Project {
 }
 
 /** Newest project first (start date); undated projects follow in English creation order. */
-export async function getProjects(lang: Locale, limit = 100): Promise<Project[]> {
+export async function getProjects(
+	lang: Locale,
+	limit = 100,
+	options?: { withBlur?: boolean; thumbnailWidth?: number; blurLimit?: number }
+): Promise<Project[]> {
+	const { withBlur = true, thumbnailWidth = 640, blurLimit = limit } = options ?? {};
 	const list = (l: Locale) =>
 		fetchKado<ListResponse>('content/project', { page_size: '100', sort: 'created_at:desc' }, l);
 	let entries = (await list(lang)).data;
@@ -197,7 +202,13 @@ export async function getProjects(lang: Locale, limit = 100): Promise<Project[]>
 		);
 	}
 	entries = [...entries].sort((a, b) => (b.start_date ?? '').localeCompare(a.start_date ?? ''));
-	return Promise.all(entries.slice(0, limit).map((e) => withBlur(toProject(e), e.thumbnail)));
+	const sliced = entries.slice(0, limit);
+	return Promise.all(
+		sliced.map((e, idx) => {
+			const proj = toProject(e, thumbnailWidth);
+			return withBlur && idx < blurLimit ? withProjectBlur(proj, e.thumbnail) : proj;
+		})
+	);
 }
 
 /** One project by its slug; throws when there is none. */
@@ -209,7 +220,7 @@ export async function getProject(slug: string, lang: Locale): Promise<Project> {
 	);
 	const entry = data.data[0];
 	if (!entry) throw new Error(`KadoCMS: no project "${slug}"`);
-	return withBlur(toProject(entry), entry.thumbnail);
+	return withProjectBlur(toProject(entry, 1280), entry.thumbnail);
 }
 
 // ---- Rich text (document tree) to HTML ----

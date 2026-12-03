@@ -5,8 +5,14 @@ import { buildPageMeta, graph, personLd, websiteLd } from '#lib/utils/seo.js';
 
 export const load: PageServerLoad = async ({ parent }) => {
 	const { lang, profile, dict } = await parent();
-	const [allProjects, allPosts] = await Promise.all([getProjects(lang), getAllPosts(lang)]);
-	const featuredProjects = allProjects.filter((p) => p.thumbnail).slice(0, 4);
+	const [allProjects, allPosts] = await Promise.all([
+		getProjects(lang, 100, { withBlur: true, blurLimit: 6, thumbnailWidth: 640 }),
+		getAllPosts(lang)
+	]);
+	const featuredProjects = allProjects
+		.filter((p) => p.thumbnail)
+		.slice(0, 4)
+		.map((p) => ({ ...p, description: '', gallery: [] }));
 	const latestPosts = allPosts.slice(0, 3);
 
 	const meta = buildPageMeta({

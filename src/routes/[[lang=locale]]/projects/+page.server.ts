@@ -5,7 +5,17 @@ import { breadcrumbLd, buildPageMeta, collectionLd, graph } from '#lib/utils/seo
 
 export const load: PageServerLoad = async ({ parent }) => {
 	const { lang, profile, dict } = await parent();
-	const projects = await getProjects(lang);
+	const rawProjects = await getProjects(lang, 100, {
+		withBlur: true,
+		blurLimit: 8,
+		thumbnailWidth: 640
+	});
+	const projects = rawProjects.map((p) => ({
+		...p,
+		// Strip HTML tags & unused gallery so archive hydration payload stays minimal while search still works
+		description: p.description.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(),
+		gallery: []
+	}));
 
 	const meta = buildPageMeta({
 		lang,

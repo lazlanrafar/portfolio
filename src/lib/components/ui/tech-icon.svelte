@@ -31,4 +31,4 @@
 	});
 </script>
 
-<img {src} alt={id} width="12" height="12" class={cn('size-3', className)} loading="lazy" />
+<img {src} alt={id} width="12" height="12" class={cn('size-3', className)} loading="lazy" decoding="async" />
