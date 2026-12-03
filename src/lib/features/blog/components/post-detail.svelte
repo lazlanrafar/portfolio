@@ -6,6 +6,7 @@
 	import { cn } from '#lib/utils/cn.js';
 	import { format, formatPostDate, localePath, type Locale } from '#lib/utils/i18n.js';
 	import { pageUrl } from '#lib/utils/seo.js';
+	import { smoothScrollTo } from '#lib/utils/scroll-engine.js';
 	import type { Dictionary, Post, PostTocItem, Profile } from '#lib/types/index.js';
 
 	let {
@@ -49,8 +50,7 @@
 	function scrollTo(id: string) {
 		const el = document.getElementById(id);
 		if (!el) return;
-		const y = el.getBoundingClientRect().top + window.scrollY - 96;
-		window.scrollTo({ top: y, behavior: 'smooth' });
+		smoothScrollTo(el, { offset: -80 });
 	}
 </script>
 
@@ -105,7 +105,7 @@
 	<div class="detail-grid">
 		<!-- Left Sticky Author + Metadata + TOC Rail -->
 		<aside class="detail-rail">
-			<div class="detail-rail-sticky divide-y divide-border">
+			<div class="detail-rail-sticky divide-y divide-border" data-lenis-prevent>
 				<div class="p-5 flex items-center gap-3">
 					<div class="relative shrink-0">
 						<img

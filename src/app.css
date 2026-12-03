@@ -58,10 +58,22 @@
 	}
 
 	html {
-		scroll-behavior: smooth;
 		font-family: var(--font-sans);
 		background-color: hsl(var(--background));
 		color: hsl(var(--foreground));
+	}
+
+	html.lenis,
+	html.lenis body {
+		height: auto;
+	}
+
+	.lenis.lenis-smooth {
+		scroll-behavior: auto !important;
+	}
+
+	.lenis.lenis-smooth [data-lenis-prevent] {
+		overscroll-behavior: contain;
 	}
 
 	body {

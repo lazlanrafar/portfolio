@@ -1,16 +1,29 @@
 <script lang="ts">
 	import '../app.css';
 	import { onMount, type Snippet } from 'svelte';
+	import { afterNavigate } from '$app/navigation';
 	import CadCrosshair from '#lib/components/ui/cad-crosshair.svelte';
+	import PageCurtain from '#lib/components/ui/page-curtain.svelte';
 	import { createThemeContext } from '#lib/context/theme.svelte.js';
+	import { initScrollEngine, type ScrollEngineHandle } from '#lib/utils/scroll-engine.js';
 	import type { LayoutData } from './$types';
 
 	let { data, children }: { data: LayoutData; children: Snippet } = $props();
 
 	const theme = createThemeContext();
+	let scrollEngine: ScrollEngineHandle | null = null;
 
 	onMount(() => {
 		theme.init();
+		scrollEngine = initScrollEngine();
+		return () => {
+			scrollEngine?.destroy();
+			scrollEngine = null;
+		};
+	});
+
+	afterNavigate(() => {
+		scrollEngine?.resize();
 	});
 
 	const gaInitScript = $derived(
@@ -35,5 +48,6 @@
 </div>
 
 <CadCrosshair />
+<PageCurtain />
 
 {@render children()}

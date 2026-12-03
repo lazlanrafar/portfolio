@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { localePath, type Locale } from '#lib/utils/i18n.js';
+	import { smoothScrollTo } from '#lib/utils/scroll-engine.js';
 	import type { Dictionary, NavItem, SocialLink } from '#lib/types/index.js';
 
 	let {
@@ -27,7 +28,7 @@
 	let copied = $state(false);
 
 	function scrollToTop() {
-		window.scrollTo({ top: 0, behavior: 'smooth' });
+		smoothScrollTo(0);
 	}
 
 	async function copyEmail() {
