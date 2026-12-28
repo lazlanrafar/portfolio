@@ -1,6 +1,6 @@
 /**
  * KadoCMS client for projects (server-side only; the API key never reaches the browser).
- * Includes TTL caching + in-flight deduplication matching Next.js `revalidate: 3600`.
+ * Includes a one-minute cache (new content shows up quickly) + in-flight deduplication.
  */
 import { KADOCMS_API_KEY, KADOCMS_URL } from '$app/env/private';
 import { DEFAULT_LOCALE, type Locale } from '#lib/utils/i18n.js';
@@ -41,7 +41,7 @@ export interface RichNode {
 	content?: RichNode[];
 }
 
-const CACHE_TTL_MS = 3600 * 1000;
+const CACHE_TTL_MS = 60 * 1000;
 const BLUR_TTL_MS = 86400 * 1000;
 
 interface CacheEntry<T> {
